@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { formatMoney, type PricingBasis } from '@/lib/currency';
 import { buildLocalizedPath, type SupportedLanguage } from '@/lib/i18n';
+import { prefetchRoute } from '@/lib/routePrefetch';
 
 export interface TourCardData {
   slug: string;
@@ -34,7 +35,11 @@ export function TourCard({ tour, lang, ctaLabel = 'Read the itinerary' }: TourCa
   const extraCount = Math.max(0, routeStops.length - visibleStops.length);
 
   return (
-    <article className="group flex flex-col h-full bg-white border border-ivory-300 shadow-[0_2px_14px_rgba(30,27,24,0.04)] transition-all hover:shadow-[0_10px_30px_rgba(30,27,24,0.09)]">
+    <article
+      onMouseEnter={() => prefetchRoute('safariDetail')}
+      onTouchStart={() => prefetchRoute('safariDetail')}
+      className="group flex flex-col h-full bg-white border border-ivory-300 shadow-[0_2px_14px_rgba(30,27,24,0.04)] transition-all hover:shadow-[0_10px_30px_rgba(30,27,24,0.09)]"
+    >
       <Link
         to={buildLocalizedPath(lang, `/safaris/${tour.slug}`)}
         className="relative aspect-[16/11] overflow-hidden bg-espresso-900 block"
@@ -43,6 +48,7 @@ export function TourCard({ tour, lang, ctaLabel = 'Read the itinerary' }: TourCa
           src={tour.coverImage}
           alt={tour.title}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
 

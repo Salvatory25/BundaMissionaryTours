@@ -23,6 +23,7 @@ import {
 } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { usePublicSiteSettings } from '@/hooks/usePublicContent';
+import { prefetchByPath, prefetchRoute } from '@/lib/routePrefetch';
 
 interface PublicHeaderProps {
   lang: SupportedLanguage;
@@ -398,7 +399,10 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
           <nav className="hidden lg:flex items-center gap-7 h-full" aria-label="Primary">
             <Link
               to={buildLocalizedPath(lang, '/about')}
-              onMouseEnter={() => setOpenMenu(null)}
+              onMouseEnter={() => {
+                setOpenMenu(null);
+                prefetchRoute('about');
+              }}
               className="text-[11px] font-semibold uppercase tracking-widecaps text-charcoal-800 hover:text-gold-500 transition-colors"
             >
               {t('nav.about')}
@@ -437,7 +441,10 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
 
             <Link
               to={buildLocalizedPath(lang, '/contact')}
-              onMouseEnter={() => setOpenMenu(null)}
+              onMouseEnter={() => {
+                setOpenMenu(null);
+                prefetchRoute('contact');
+              }}
               className="text-[11px] font-semibold uppercase tracking-widecaps text-charcoal-800 hover:text-gold-500 transition-colors"
             >
               {t('nav.contact')}
@@ -450,6 +457,7 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
               variant="gold"
               className="bg-gold-400 hover:bg-gold-500 text-white border-gold-400 font-semibold px-6"
               size="md"
+              onMouseEnter={() => prefetchRoute('tailorMade')}
             >
               <Link to={buildLocalizedPath(lang, '/tailor-made')}>
                 {t('nav.planJourney')}
@@ -498,6 +506,7 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
                         <Link
                           key={card.title}
                           to={card.to}
+                          onMouseEnter={() => prefetchByPath(card.to)}
                           onClick={() => setOpenMenu(null)}
                           className="group space-y-2 block"
                         >

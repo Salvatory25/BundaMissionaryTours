@@ -11,12 +11,16 @@ export default defineConfig({
   },
   build: {
     sourcemap: false,
+    cssCodeSplit: true,
     rollupOptions: {
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
           motion: ['framer-motion'],
           supabase: ['@supabase/supabase-js'],
+          query: ['@tanstack/react-query'],
+          i18n: ['i18next', 'react-i18next'],
+          icons: ['lucide-react'],
         },
       },
     },
