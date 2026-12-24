@@ -403,7 +403,7 @@ export function AdminToursPage() {
                             <Pencil className="h-4 w-4 text-charcoal-700" />
                           </Button>
                           <Button asChild variant="outline" size="sm">
-                            <Link to={`/admin/itineraries?tour=${t.id}`}>
+                            <Link to={`/matata/itineraries?tour=${t.id}`}>
                               <ListOrdered className="h-3.5 w-3.5" />
                               Days
                             </Link>

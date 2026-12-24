@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link, Navigate, NavLink, Outlet } from 'react-router-dom';
 import {
   Activity,
@@ -49,41 +50,41 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
   {
     label: 'Customers & Bookings',
     items: [
-      { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
-      { to: '/admin/inquiries', label: 'Quote Requests & Leads', icon: Inbox, permission: 'bookings.manage' },
-      { to: '/admin/bookings', label: 'Bookings', icon: CalendarCheck, permission: 'bookings.manage' },
-      { to: '/admin/customers', label: 'Customers', icon: Users, permission: 'customers.manage' },
-      { to: '/admin/quotations', label: 'Proposals & Quotes', icon: FileSpreadsheet, permission: 'quotations.manage' },
-      { to: '/admin/payments', label: 'Payments', icon: CreditCard, permission: 'payments.manage' },
+      { to: '/matata', label: 'Dashboard', icon: LayoutDashboard, end: true },
+      { to: '/matata/inquiries', label: 'Quote Requests & Leads', icon: Inbox, permission: 'bookings.manage' },
+      { to: '/matata/bookings', label: 'Bookings', icon: CalendarCheck, permission: 'bookings.manage' },
+      { to: '/matata/customers', label: 'Customers', icon: Users, permission: 'customers.manage' },
+      { to: '/matata/quotations', label: 'Proposals & Quotes', icon: FileSpreadsheet, permission: 'quotations.manage' },
+      { to: '/matata/payments', label: 'Payments', icon: CreditCard, permission: 'payments.manage' },
     ],
   },
   {
     label: 'Tours & Places',
     items: [
-      { to: '/admin/tours', label: 'Tours & Packages', icon: Compass, permission: 'tours.manage' },
-      { to: '/admin/itineraries', label: 'Day-by-Day Itineraries', icon: ListOrdered, permission: 'tours.manage' },
-      { to: '/admin/destinations', label: 'Destinations', icon: MapPin, permission: 'destinations.manage' },
-      { to: '/admin/activities', label: 'Activities', icon: Activity, permission: 'destinations.manage' },
-      { to: '/admin/accommodations', label: 'Lodges & Hotels', icon: BedDouble, permission: 'destinations.manage' },
+      { to: '/matata/tours', label: 'Tours & Packages', icon: Compass, permission: 'tours.manage' },
+      { to: '/matata/itineraries', label: 'Day-by-Day Itineraries', icon: ListOrdered, permission: 'tours.manage' },
+      { to: '/matata/destinations', label: 'Destinations', icon: MapPin, permission: 'destinations.manage' },
+      { to: '/matata/activities', label: 'Activities', icon: Activity, permission: 'destinations.manage' },
+      { to: '/matata/accommodations', label: 'Lodges & Hotels', icon: BedDouble, permission: 'destinations.manage' },
     ],
   },
   {
     label: 'Website & Photos',
     items: [
-      { to: '/admin/pages', label: 'All Website Pages', icon: FileText, permission: 'content.manage' },
-      { to: '/admin/media', label: 'Photos & Gallery', icon: Image, permission: 'content.manage' },
-      { to: '/admin/settings', label: 'Contact & Office Info', icon: MapPin, permission: 'settings.manage' },
-      { to: '/admin/blog', label: 'Travel Stories', icon: BookOpen, permission: 'content.manage' },
-      { to: '/admin/testimonials', label: 'Guest Reviews', icon: MessageSquareQuote, permission: 'content.manage' },
-      { to: '/admin/faqs', label: 'Questions (FAQ)', icon: HelpCircle, permission: 'content.manage' },
-      { to: '/admin/translations', label: 'Languages (EN/FR/DE)', icon: Globe, permission: 'content.manage' },
+      { to: '/matata/pages', label: 'All Website Pages', icon: FileText, permission: 'content.manage' },
+      { to: '/matata/media', label: 'Photos & Gallery', icon: Image, permission: 'content.manage' },
+      { to: '/matata/settings', label: 'Contact & Office Info', icon: MapPin, permission: 'settings.manage' },
+      { to: '/matata/blog', label: 'Travel Stories', icon: BookOpen, permission: 'content.manage' },
+      { to: '/matata/testimonials', label: 'Guest Reviews', icon: MessageSquareQuote, permission: 'content.manage' },
+      { to: '/matata/faqs', label: 'Questions (FAQ)', icon: HelpCircle, permission: 'content.manage' },
+      { to: '/matata/translations', label: 'Languages (EN/FR/DE)', icon: Globe, permission: 'content.manage' },
     ],
   },
   {
     label: 'Team',
     items: [
-      { to: '/admin/staff', label: 'Staff Accounts', icon: Shield, permission: 'staff.manage' },
-      { to: '/admin/notifications', label: 'Alerts', icon: Bell },
+      { to: '/matata/staff', label: 'Staff Accounts', icon: Shield, permission: 'staff.manage' },
+      { to: '/matata/notifications', label: 'Alerts', icon: Bell },
     ],
   },
 ];
@@ -100,12 +101,16 @@ export function AdminLayout() {
     );
   }
 
-  if (isConfigured && (!session || !profile?.is_active)) {
-    return <Navigate to="/admin/login" replace />;
+  if (!isConfigured || !session || !profile?.is_active) {
+    return <Navigate to="/matata/login" replace />;
   }
 
   return (
     <div className="min-h-screen flex bg-ivory-100 text-charcoal">
+      <Helmet>
+        <title>Management Portal | Bunda Missionary Tours</title>
+        <meta name="robots" content="noindex, nofollow, noarchive" />
+      </Helmet>
       <aside
         className={cn(
           'fixed inset-y-0 left-0 z-40 w-64 bg-forest-950 text-ivory-200 flex flex-col border-r border-gold-400/15 transition-transform duration-200 lg:static lg:translate-x-0',
@@ -113,7 +118,7 @@ export function AdminLayout() {
         )}
       >
         <div className="flex h-20 items-center justify-between px-5 border-b border-ivory/10">
-          <Link to="/admin">
+          <Link to="/matata">
             <BrandLogo variant="light" size="sm" />
           </Link>
           <button

@@ -277,11 +277,6 @@ export function PublicFooter({ lang }: PublicFooterProps) {
                   Contact us
                 </Link>
               </li>
-              <li>
-                <Link to="/admin" className="hover:text-gold-300 transition-colors">
-                  {t('footer.adminPortal')}
-                </Link>
-              </li>
             </ul>
           </div>
 

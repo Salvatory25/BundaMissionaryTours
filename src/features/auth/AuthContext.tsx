@@ -112,7 +112,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { error: 'Supabase is not configured yet.' };
     }
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/admin/login`,
+      redirectTo: `${window.location.origin}/matata/login`,
     });
     return { error: error ? error.message : null };
   };

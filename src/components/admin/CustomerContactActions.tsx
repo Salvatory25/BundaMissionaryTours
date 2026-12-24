@@ -86,7 +86,7 @@ export function CustomerContactActions({
 
       {showQuoteButton && customerId && (
         <Button asChild variant="subtle" size="sm" className="h-8 px-2.5 text-[11px]">
-          <Link to={`/admin/quotations?${quoteParams.toString()}`}>
+          <Link to={`/matata/quotations?${quoteParams.toString()}`}>
             <FileSpreadsheet className="h-3.5 w-3.5" />
             Quote
           </Link>

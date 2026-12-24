@@ -47,11 +47,11 @@ export const router = createBrowserRouter([
     element: <ProposalPublicPage />,
   },
   {
-    path: '/admin/login',
+    path: '/matata/login',
     element: <AdminLoginPage />,
   },
   {
-    path: '/admin',
+    path: '/matata',
     element: <AdminLayout />,
     children: [
       { index: true, element: <AdminOverviewPage /> },

@@ -1,11 +1,39 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link, Navigate } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, Lock } from 'lucide-react';
+import { ArrowLeft, Lock, ShieldCheck } from 'lucide-react';
 import { BrandLogo } from '@/components/layout/BrandLogo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/features/auth/AuthContext';
+
+const LOCKOUT_KEY = 'bmt_staff_auth_guard';
+const MAX_FAILED_ATTEMPTS = 5;
+const LOCKOUT_SECONDS = 60;
+
+interface GuardState {
+  attempts: number;
+  lockedUntil: number;
+}
+
+function readGuard(): GuardState {
+  try {
+    const raw = window.sessionStorage.getItem(LOCKOUT_KEY);
+    if (!raw) return { attempts: 0, lockedUntil: 0 };
+    return JSON.parse(raw) as GuardState;
+  } catch {
+    return { attempts: 0, lockedUntil: 0 };
+  }
+}
+
+function writeGuard(state: GuardState) {
+  try {
+    window.sessionStorage.setItem(LOCKOUT_KEY, JSON.stringify(state));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export function AdminLoginPage() {
   const { session, profile, isConfigured, signIn, sendPasswordReset } = useAuth();
@@ -15,52 +43,88 @@ export function AdminLoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [lockRemaining, setLockRemaining] = useState(() => {
+    const g = readGuard();
+    return Math.max(0, Math.ceil((g.lockedUntil - Date.now()) / 1000));
+  });
+
+  useEffect(() => {
+    if (lockRemaining <= 0) return;
+    const id = window.setInterval(() => {
+      const g = readGuard();
+      const left = Math.max(0, Math.ceil((g.lockedUntil - Date.now()) / 1000));
+      setLockRemaining(left);
+      if (left <= 0) {
+        writeGuard({ attempts: 0, lockedUntil: 0 });
+      }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [lockRemaining]);
 
   if (session && profile?.is_active) {
-    return <Navigate to="/admin" replace />;
+    return <Navigate to="/matata" replace />;
   }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (lockRemaining > 0) return;
+
     setError(null);
     setMessage(null);
     setSubmitting(true);
 
-    if (mode === 'login') {
-      const res = await signIn(email, password);
-      if (res.error) setError(res.error);
-    } else {
-      const res = await sendPasswordReset(email);
-      if (res.error) setError(res.error);
-      else setMessage('If an active staff account exists for that email, a reset link has been sent.');
+    if (!isConfigured) {
+      setError('Authentication service is currently unavailable. Please try again shortly.');
+      setSubmitting(false);
+      return;
     }
+
+    if (mode === 'login') {
+      const res = await signIn(email.trim(), password);
+      if (res.error) {
+        const g = readGuard();
+        const nextAttempts = g.attempts + 1;
+        if (nextAttempts >= MAX_FAILED_ATTEMPTS) {
+          const lockedUntil = Date.now() + LOCKOUT_SECONDS * 1000;
+          writeGuard({ attempts: nextAttempts, lockedUntil });
+          setLockRemaining(LOCKOUT_SECONDS);
+          setError(`Too many failed attempts. Please wait ${LOCKOUT_SECONDS} seconds before trying again.`);
+        } else {
+          writeGuard({ attempts: nextAttempts, lockedUntil: 0 });
+          // Generic message prevents account enumeration
+          setError('Invalid email or password.');
+        }
+      } else {
+        writeGuard({ attempts: 0, lockedUntil: 0 });
+      }
+    } else {
+      await sendPasswordReset(email.trim());
+      setMessage('If an active staff account matches that email, a password reset link has been sent.');
+    }
+
     setSubmitting(false);
   };
 
   return (
     <div className="min-h-screen bg-forest-950 flex flex-col justify-center items-center p-6">
+      <Helmet>
+        <title>Staff Sign In | Bunda Missionary Tours</title>
+        <meta name="robots" content="noindex, nofollow, noarchive" />
+      </Helmet>
+
       <div className="w-full max-w-md bg-ivory-50 border border-ivory-300 p-8 sm:p-10 space-y-6 shadow-2xl">
         <div className="space-y-3 text-center">
           <div className="flex justify-center">
             <BrandLogo variant="dark" />
           </div>
-          <p className="eyebrow pt-2">Staff Administration</p>
+          <p className="eyebrow pt-2 inline-flex items-center gap-1.5">
+            <ShieldCheck className="h-3.5 w-3.5 text-olive-700" />
+            Protected Staff Portal
+          </p>
           <h1 className="font-serif text-3xl text-forest-950">
             {mode === 'login' ? 'Sign In to Dashboard' : 'Reset Staff Password'}
           </h1>
         </div>
-
-        {!isConfigured && (
-          <div className="flex items-start gap-2.5 bg-amber-50 border border-amber-300 p-3.5 text-xs text-amber-950">
-            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-amber-700" />
-            <div>
-              <strong>Supabase Not Configured:</strong> Configure{' '}
-              <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> in{' '}
-              <code>.env.local</code>, apply migrations in <code>supabase/migrations/</code>, and
-              create a staff profile in <code>public.profiles</code> to enable live sign-in.
-            </div>
-          </div>
-        )}
 
         {error && (
           <div className="bg-red-50 border border-red-200 p-3 text-xs text-destructive">
@@ -73,39 +137,49 @@ export function AdminLoginPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4" autoComplete="off">
           <div className="space-y-1.5">
-            <Label htmlFor="admin-email">Staff Email</Label>
+            <Label htmlFor="staff-email">Staff Email</Label>
             <Input
-              id="admin-email"
+              id="staff-email"
               type="email"
               required
+              autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="staff@bundamissionarytours.com"
+              placeholder="name@bundamissionary.com"
             />
           </div>
 
           {mode === 'login' && (
             <div className="space-y-1.5">
-              <Label htmlFor="admin-password">Password</Label>
+              <Label htmlFor="staff-password">Password</Label>
               <Input
-                id="admin-password"
+                id="staff-password"
                 type="password"
                 required
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
           )}
 
-          <Button type="submit" variant="primary" size="lg" className="w-full" disabled={submitting}>
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            className="w-full"
+            disabled={submitting || lockRemaining > 0}
+          >
             <Lock className="h-4 w-4" />
-            {submitting
-              ? 'Please wait...'
-              : mode === 'login'
-                ? 'Sign In'
-                : 'Send Reset Link'}
+            {lockRemaining > 0
+              ? `Locked (${lockRemaining}s)`
+              : submitting
+                ? 'Verifying...'
+                : mode === 'login'
+                  ? 'Sign In'
+                  : 'Send Reset Link'}
           </Button>
         </form>
 

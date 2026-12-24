@@ -108,10 +108,10 @@ export function AdminOverviewPage() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="primary" size="sm">
-            <Link to="/admin/quotations">New Quotation</Link>
+            <Link to="/matata/quotations">New Quotation</Link>
           </Button>
           <Button asChild variant="outline" size="sm">
-            <Link to="/admin/tours">Manage Tours</Link>
+            <Link to="/matata/tours">Manage Tours</Link>
           </Button>
         </div>
       </div>
