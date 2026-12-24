@@ -139,8 +139,8 @@ export function HomePage() {
             <h1 className="editorial-heading-xl text-ivory drop-shadow-md">
               {page?.hero_headline || settings?.hero_headline || 'DISCOVER TANZANIA'}
             </h1>
-            <div className="inline-block relative -mt-2 pb-3">
-              <p className="font-script text-4xl sm:text-5xl md:text-6xl text-ivory drop-shadow-md">
+            <div className="inline-block relative -mt-1 sm:-mt-2 pb-3">
+              <p className="font-script text-[2.65rem] sm:text-5xl md:text-6xl text-ivory drop-shadow-md">
                 {page?.hero_script_line || settings?.hero_script_line || 'Experience Africa'}
               </p>
               <WavyUnderline

@@ -282,11 +282,11 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
   return (
     <>
       {/* Top Olive Utility Bar */}
-      <div className="hidden md:block bg-olive-700 text-ivory-100 text-[11px] border-b border-olive-800">
-        <div className="container h-9 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-5">
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <Clock className="h-3.5 w-3.5 text-gold-300" />
+      <div className="bg-olive-700 text-ivory-100 text-[10px] sm:text-[11px] border-b border-olive-800">
+        <div className="container h-7 sm:h-9 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-5 min-w-0">
+            <span className="inline-flex items-center gap-1 sm:gap-1.5 font-medium shrink-0">
+              <Clock className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-gold-300" />
               <span>Zanzibar</span>
               <strong className="font-semibold tracking-wider">{zanzibarTime || 'EAT'}</strong>
             </span>
@@ -295,7 +295,7 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
                 href={`https://wa.me/${whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline hover:text-gold-200 transition-colors"
+                className="hidden min-[380px]:inline truncate hover:text-gold-200 transition-colors"
               >
                 +{whatsappNumber}
               </a>
@@ -310,7 +310,7 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
             )}
           </div>
 
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3 sm:gap-5 shrink-0">
             <Link
               to={buildLocalizedPath(lang, '/travel-info')}
               className="hidden sm:inline hover:text-gold-200 transition-colors"
@@ -358,13 +358,25 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
               </AnimatePresence>
             </div>
 
-            <Link
-              to={buildLocalizedPath(lang, '/contact')}
-              className="inline-flex items-center gap-1.5 hover:text-gold-200 transition-colors"
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              <span>WhatsApp</span>
-            </Link>
+            {whatsappNumber ? (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 sm:gap-1.5 hover:text-gold-200 transition-colors"
+              >
+                <MessageCircle className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                <span>WhatsApp</span>
+              </a>
+            ) : (
+              <Link
+                to={buildLocalizedPath(lang, '/contact')}
+                className="inline-flex items-center gap-1 sm:gap-1.5 hover:text-gold-200 transition-colors"
+              >
+                <MessageCircle className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                <span>WhatsApp</span>
+              </Link>
+            )}
           </div>
         </div>
       </div>
@@ -374,7 +386,7 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
         onMouseLeave={() => setOpenMenu(null)}
         className="sticky top-0 z-40 w-full bg-white/98 backdrop-blur-md border-b border-ivory-300 shadow-[0_1px_10px_rgba(30,27,24,0.05)]"
       >
-        <div className="container flex h-16 md:h-24 items-center justify-between gap-3 md:gap-4">
+        <div className="container flex h-14 sm:h-16 md:h-24 items-center justify-between gap-3 md:gap-4">
           <Link
             to={buildLocalizedPath(lang, '/')}
             aria-label="Bunda Missionary Tours Home"
