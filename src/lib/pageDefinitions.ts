@@ -1,4 +1,4 @@
-export type PageFieldType = 'text' | 'textarea' | 'image';
+export type PageFieldType = 'text' | 'textarea' | 'image' | 'gallery';
 
 export interface PageFieldDef {
   key: string;
@@ -43,11 +43,15 @@ export const EDITABLE_PAGES: EditablePageDef[] = [
               'Thoughtfully crafted wildlife safaris, Zanzibar island escapes, and Mount Kilimanjaro expeditions planned from our base in Zanzibar.',
           },
           {
-            key: 'hero_image',
-            label: 'Hero Background Photo',
-            type: 'image',
-            defaultValue:
+            key: 'hero_images',
+            label: 'Hero Slideshow Photos (Auto-Changing Background)',
+            type: 'gallery',
+            hint: 'These photos change automatically every few seconds on your homepage hero. Add 3 or more photos, replace any slide, reorder them, or remove slides anytime.',
+            defaultValue: JSON.stringify([
               'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2000&q=85',
+              'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=2000&q=85',
+              'https://images.unsplash.com/photo-1609198092458-38a293c7ac4b?auto=format&fit=crop&w=2000&q=85',
+            ]),
           },
         ],
       },
