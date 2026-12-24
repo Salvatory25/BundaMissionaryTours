@@ -118,10 +118,9 @@ export function AdminOverviewPage() {
 
       {!isSupabaseConfigured && (
         <div className="border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
-          <strong>Live Database Not Connected Yet:</strong> All metrics below show <code>0</code>{' '}
-          (no fabricated statistics). Connect your development Supabase project in{' '}
-          <code>.env.local</code> and run the migrations in <code>supabase/migrations/</code> to
-          display live bookings, inquiries, and revenue data.
+          <strong>Database Connection Needed:</strong> Please ensure your deployment environment
+          variables are configured and redeployed (or restart the local dev server) to display live
+          bookings, inquiries, and customer data.
         </div>
       )}
 
