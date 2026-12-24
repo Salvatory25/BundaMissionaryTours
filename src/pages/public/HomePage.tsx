@@ -22,7 +22,12 @@ import {
 import { HomeTripDraftBuilder } from '@/components/marketing/HomeTripDraftBuilder';
 import { HomeWildlifeSection } from '@/components/marketing/HomeWildlifeSection';
 import { HomeMigrationTracker } from '@/components/marketing/HomeMigrationTracker';
-import { SeoHead } from '@/lib/seo';
+import {
+  buildFaqSchema,
+  buildTravelAgencySchema,
+  buildWebsiteSchema,
+  SeoHead,
+} from '@/lib/seo';
 import { buildLocalizedPath, type SupportedLanguage } from '@/lib/i18n';
 import {
   usePageContent,
@@ -150,21 +155,17 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="Bunda Missionary Tours | Tanzania Safaris & Zanzibar Experiences"
-        description="Bunda Missionary Tours — Zanzibar-based Tanzania safari, Kilimanjaro trekking, and tailor-made African travel experiences."
+        title="Bunda Missionary Tours | Tanzania Safaris, Kilimanjaro & Zanzibar Holidays"
+        description="Zanzibar-based Tanzania safari and travel specialists. Tailor-made Serengeti & Ngorongoro wildlife safaris, Mount Kilimanjaro climbs, and Zanzibar beach holidays."
         lang={lang}
         canonicalPath="/"
-        structuredData={{
-          '@context': 'https://schema.org',
-          '@type': 'TravelAgency',
-          name: 'Bunda Missionary Tours',
-          areaServed: ['Tanzania', 'Zanzibar'],
-          address: {
-            '@type': 'PostalAddress',
-            addressLocality: 'Zanzibar',
-            addressCountry: 'TZ',
-          },
-        }}
+        image={heroSlides[0]?.url}
+        imageAlt="Serengeti wildlife safari and Zanzibar holidays with Bunda Missionary Tours"
+        structuredData={[
+          buildTravelAgencySchema(),
+          buildWebsiteSchema(),
+          ...(buildFaqSchema(faqs.slice(0, 6)) ? [buildFaqSchema(faqs.slice(0, 6))!] : []),
+        ]}
       />
 
       <ScrollProgressBar />

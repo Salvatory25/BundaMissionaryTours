@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin/
+Disallow: /proposal
+Disallow: /proposal/
 
-Sitemap: https://bundamissionarytours.com/sitemap.xml
+Sitemap: https://bundamissionarytours.vercel.app/sitemap.xml

@@ -1,0 +1,16 @@
+{
+  "name": "Bunda Missionary Tours",
+  "short_name": "Bunda Tours",
+  "description": "Zanzibar-based Tanzania wildlife safaris, Kilimanjaro trekking, and Indian Ocean holidays.",
+  "start_url": "/en",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#3E532E",
+  "icons": [
+    {
+      "src": "/assets/bunda-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
-import { SeoHead } from '@/lib/seo';
+import { buildFaqSchema, SeoHead } from '@/lib/seo';
 import { buildLocalizedPath, type SupportedLanguage } from '@/lib/i18n';
 import { usePageContent, usePublicFaqs } from '@/hooks/usePublicContent';
 
@@ -22,10 +22,15 @@ export function FaqPage() {
   return (
     <>
       <SeoHead
-        title="Frequently Asked Questions"
-        description="Answers to common questions about booking Tanzania safaris, Zanzibar holidays, quotations, and travel preparation."
+        title="Frequently Asked Questions — Tanzania Safaris & Zanzibar"
+        description="Answers to common questions about booking Tanzania safaris, Zanzibar holidays, Mount Kilimanjaro treks, quotations, and travel preparation."
         lang={lang}
         canonicalPath="/faq"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'FAQ' },
+        ]}
+        structuredData={buildFaqSchema(faqs) ?? undefined}
       />
 
       <PageHero

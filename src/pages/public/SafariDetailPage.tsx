@@ -62,17 +62,43 @@ export function SafariDetailPage() {
   return (
     <>
       <SeoHead
-        title={tour.title}
+        title={`${tour.title} (${tour.days} Days)`}
         description={tour.shortDescription}
         lang={lang}
         canonicalPath={`/safaris/${tour.slug}`}
         image={tour.coverImage}
+        imageAlt={tour.title}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Safaris & Journeys', path: '/safaris' },
+          { name: tour.title },
+        ]}
         structuredData={{
-          '@context': 'https://schema.org',
           '@type': 'TouristTrip',
           name: tour.title,
-          description: tour.shortDescription,
+          description: tour.fullDescription || tour.shortDescription,
+          image: tour.coverImage,
           touristType: tour.tourType,
+          provider: {
+            '@type': 'TravelAgency',
+            name: 'Bunda Missionary Tours',
+            telephone: '+255678012692',
+          },
+          itinerary: tour.itinerary.map((day) => ({
+            '@type': 'Action',
+            name: `Day ${day.dayNumber}: ${day.title}`,
+            description: day.description,
+          })),
+          ...(tour.price
+            ? {
+                offers: {
+                  '@type': 'Offer',
+                  price: tour.price,
+                  priceCurrency: tour.currency || 'USD',
+                  availability: 'https://schema.org/InStock',
+                },
+              }
+            : {}),
         }}
       />
 

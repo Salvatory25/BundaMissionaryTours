@@ -42,11 +42,28 @@ export function DestinationDetailPage() {
   return (
     <>
       <SeoHead
-        title={destination.name}
+        title={`${destination.name} Travel Guide & Safaris`}
         description={destination.summary}
         lang={lang}
         canonicalPath={`/destinations/${destination.slug}`}
         image={destination.mainImage}
+        imageAlt={`${destination.name}, ${destination.region}`}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Destinations', path: '/destinations' },
+          { name: destination.name },
+        ]}
+        structuredData={{
+          '@type': 'TouristDestination',
+          name: destination.name,
+          description: destination.description || destination.summary,
+          image: destination.mainImage,
+          touristType: ['Wildlife Enthusiasts', 'Adventure Travelers', 'Honeymooners', 'Families'],
+          includesAttraction: destination.activities.map((activity) => ({
+            '@type': 'TouristAttraction',
+            name: activity,
+          })),
+        }}
       />
 
       <PageHero
