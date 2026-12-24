@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/accordion';
 import { TourCard } from '@/components/marketing/TourCard';
 import { BrushEdgeDivider } from '@/components/marketing/BrushEdgeDivider';
+import { WavyUnderline } from '@/components/marketing/WavyUnderline';
 import {
   ScrollProgressBar,
   ScrollReveal,
@@ -142,26 +143,11 @@ export function HomePage() {
               <p className="font-script text-4xl sm:text-5xl md:text-6xl text-ivory drop-shadow-md">
                 {page?.hero_script_line || settings?.hero_script_line || 'Experience Africa'}
               </p>
-              <motion.svg
-                initial={{ opacity: 0, scaleX: 0 }}
-                animate={{ opacity: 1, scaleX: 1 }}
-                transition={{ duration: 1.65, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                style={{ transformOrigin: '0% 50%' }}
-                viewBox="0 0 280 22"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                className="w-full h-4 sm:h-5 -mt-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]"
-                preserveAspectRatio="none"
-              >
-                <path
-                  d="M4 14 C 24 2, 42 20, 62 11 C 82 2, 100 20, 120 11 C 140 2, 158 20, 178 11 C 198 2, 216 20, 236 11 C 254 3, 266 15, 276 10"
-                  stroke="#F5B942"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </motion.svg>
+              <WavyUnderline
+                immediate
+                delay={0.45}
+                className="h-4 sm:h-5 -mt-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)]"
+              />
             </div>
             <p className="max-w-xl mx-auto text-sm sm:text-base leading-relaxed text-ivory-100/95 pt-3">
               {page?.hero_subheadline || settings?.hero_subheadline || t('hero.subheadline')}
@@ -278,7 +264,10 @@ export function HomePage() {
         >
           <div className="space-y-1">
             <h2 className="editorial-heading-lg text-gold-600">CONTENTS</h2>
-            <p className="script-subtitle">Four chapters, explore in any order</p>
+            <div className="inline-block">
+              <p className="script-subtitle">Four chapters, explore in any order</p>
+              <WavyUnderline className="max-w-[240px]" />
+            </div>
           </div>
 
           <div className="divide-y divide-ivory-300 border-t border-ivory-300">
@@ -341,7 +330,10 @@ export function HomePage() {
             <h2 className="editorial-heading-lg text-gold-600">
               {page?.intro_heading || 'A JOURNEY WORTH LIVING'}
             </h2>
-            <p className="script-subtitle">{page?.intro_script || 'A word from Zanzibar'}</p>
+            <div className="inline-block">
+              <p className="script-subtitle">{page?.intro_script || 'A word from Zanzibar'}</p>
+              <WavyUnderline className="max-w-[200px]" />
+            </div>
           </div>
 
           <div className="space-y-4 text-sm sm:text-base leading-relaxed text-charcoal-600 max-w-xl">
@@ -384,7 +376,10 @@ export function HomePage() {
           <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-1">
               <h2 className="editorial-heading-lg text-gold-600">JOURNEYS TO START FROM</h2>
-              <p className="script-subtitle">Every one can be tailored</p>
+              <div className="inline-block">
+                <p className="script-subtitle">Every one can be tailored</p>
+                <WavyUnderline className="max-w-[220px]" />
+              </div>
               <p className="md:hidden text-[11px] text-charcoal-400 pt-1">
                 Swipe sideways to explore journeys →
               </p>
@@ -549,9 +544,12 @@ export function HomePage() {
                 <h2 className="editorial-heading-lg text-white">
                   {page?.guide_heading || 'YOUR TANZANIA TRAVEL GUIDE'}
                 </h2>
-                <p className="font-script text-3xl sm:text-4xl text-gold-200">
-                  {page?.guide_script || 'Everything you need before you fly'}
-                </p>
+                <div className="inline-block">
+                  <p className="font-script text-3xl sm:text-4xl text-gold-200">
+                    {page?.guide_script || 'Everything you need before you fly'}
+                  </p>
+                  <WavyUnderline className="max-w-[250px]" />
+                </div>
               </div>
               <p className="text-sm sm:text-base text-ivory-200/85 leading-relaxed max-w-2xl">
                 {page?.guide_description ||

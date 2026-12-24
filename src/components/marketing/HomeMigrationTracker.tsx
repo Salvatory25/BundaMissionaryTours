@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Compass, MapPin, Pause, Play, Tent, Waves } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollReveal } from '@/components/marketing/ScrollReveal';
+import { WavyUnderline } from '@/components/marketing/WavyUnderline';
 import { buildLocalizedPath, type SupportedLanguage } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
@@ -225,7 +226,10 @@ export function HomeMigrationTracker({ lang }: { lang: SupportedLanguage }) {
             <h2 className="editorial-heading-lg text-gold-600">
               Where the Herds Are This Month
             </h2>
-            <p className="script-subtitle">The Great Migration, month by month</p>
+            <div className="inline-block">
+              <p className="script-subtitle">The Great Migration, month by month</p>
+              <WavyUnderline className="max-w-[260px]" />
+            </div>
           </div>
           <Button
             type="button"

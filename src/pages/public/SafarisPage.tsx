@@ -3,6 +3,7 @@ import { Link, useOutletContext } from 'react-router-dom';
 import { ArrowRight, MessageCircle, Search, SlidersHorizontal } from 'lucide-react';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { BrushEdgeDivider } from '@/components/marketing/BrushEdgeDivider';
+import { WavyUnderline } from '@/components/marketing/WavyUnderline';
 import { TourCard } from '@/components/marketing/TourCard';
 import { ScrollReveal, StaggerGroup, StaggerItem } from '@/components/marketing/ScrollReveal';
 import { Button } from '@/components/ui/button';
@@ -124,9 +125,12 @@ export function SafarisPage() {
                 <h1 className="editorial-heading-xl text-white">
                   {page?.hero_title || 'ALL JOURNEYS'}
                 </h1>
-                <p className="font-script text-3xl sm:text-5xl text-gold-300">
-                  Every route, crafted from Zanzibar
-                </p>
+                <div className="inline-block">
+                  <p className="font-script text-3xl sm:text-5xl text-gold-300">
+                    Every route, crafted from Zanzibar
+                  </p>
+                  <WavyUnderline immediate delay={0.35} className="h-3.5 sm:h-4 max-w-[300px]" />
+                </div>
               </div>
               <p className="max-w-xl text-sm sm:text-base text-ivory-200/90 leading-relaxed">
                 {page?.hero_subtitle ||
@@ -345,7 +349,10 @@ export function SafarisPage() {
         <div className="container space-y-12">
           <ScrollReveal className="text-center space-y-1">
             <h2 className="editorial-heading-lg text-gold-600">ROUTE DIRECTORY</h2>
-            <p className="script-subtitle">Look up any journey by place</p>
+            <div className="inline-block">
+              <p className="script-subtitle">Look up any journey by place</p>
+              <WavyUnderline className="max-w-[240px] mx-auto" />
+            </div>
           </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
