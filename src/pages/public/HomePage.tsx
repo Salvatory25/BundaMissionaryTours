@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -32,6 +32,29 @@ import {
   usePublicTours,
 } from '@/hooks/usePublicContent';
 import { cn } from '@/lib/utils';
+
+const DEFAULT_HERO_SLIDES = [
+  {
+    url: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2000&q=85',
+    label: 'Serengeti Plains',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=2000&q=85',
+    label: 'Zanzibar Coast',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1609198092458-38a293c7ac4b?auto=format&fit=crop&w=2000&q=85',
+    label: 'Mount Kilimanjaro',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=2000&q=85',
+    label: 'Tarangire & Ngorongoro',
+  },
+  {
+    url: 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=2000&q=85',
+    label: 'Tanzanian Sunset',
+  },
+];
 
 const CHAPTER_LIST = [
   {
@@ -80,11 +103,37 @@ export function HomePage() {
   const { lang } = useOutletContext<{ lang: SupportedLanguage }>();
   const { t } = useTranslation();
   const [activeChapterIdx, setActiveChapterIdx] = useState(2);
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
   const { data: settings } = usePublicSiteSettings();
   const { data: page } = usePageContent('home');
   const { data: toursData } = usePublicTours(lang);
   const { data: faqsData } = usePublicFaqs(lang);
   const { data: testimonials = [] } = usePublicTestimonials();
+
+  const customHeroImage = page?.hero_image || settings?.hero_image_url;
+  const heroSlides = useMemo(() => {
+    if (!customHeroImage) return DEFAULT_HERO_SLIDES;
+    const rest = DEFAULT_HERO_SLIDES.filter((s) => s.url !== customHeroImage);
+    return [{ url: customHeroImage, label: 'Bunda Featured' }, ...rest.slice(0, 4)];
+  }, [customHeroImage]);
+
+  // Auto-advance hero slideshow every 4.5 seconds
+  useEffect(() => {
+    if (heroSlides.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setHeroSlideIdx((prev) => (prev + 1) % heroSlides.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [heroSlides.length, heroSlideIdx]);
+
+  // Preload next slide for seamless crossfade
+  useEffect(() => {
+    const nextSlide = heroSlides[(heroSlideIdx + 1) % heroSlides.length];
+    if (nextSlide?.url) {
+      const img = new Image();
+      img.src = nextSlide.url;
+    }
+  }, [heroSlideIdx, heroSlides]);
 
   const tours = toursData?.tours ?? [];
   const faqs = faqsData?.faqs ?? [];
@@ -112,21 +161,24 @@ export function HomePage() {
 
       <ScrollProgressBar />
 
-      {/* 1. Centered Editorial Full-Bleed Hero */}
+      {/* 1. Centered Editorial Full-Bleed Hero with Automatic Slideshow */}
       <section className="relative flex min-h-[74vh] sm:min-h-[84vh] flex-col justify-between bg-espresso-900 text-ivory overflow-hidden">
-        <motion.div
-          initial={{ scale: 1.08 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 12, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url("${
-              page?.hero_image ||
-              settings?.hero_image_url ||
-              'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2000&q=85'
-            }")`,
-          }}
-        />
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={heroSlides[heroSlideIdx]?.url}
+            initial={{ opacity: 0, scale: 1.07 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              opacity: { duration: 1.3, ease: 'easeInOut' },
+              scale: { duration: 5.5, ease: [0.16, 1, 0.3, 1] },
+            }}
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage: `url("${heroSlides[heroSlideIdx]?.url}")`,
+            }}
+          />
+        </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/65" />
 
         <div className="container relative z-10 flex-1 flex flex-col items-center justify-center text-center py-20">
@@ -176,7 +228,23 @@ export function HomePage() {
           </motion.div>
         </div>
 
-        <div className="relative z-10 pb-14 sm:pb-16 text-center">
+        <div className="relative z-10 pb-14 sm:pb-16 text-center space-y-3.5">
+          <div className="flex items-center justify-center gap-2" aria-label="Hero slides">
+            {heroSlides.map((slide, idx) => (
+              <button
+                key={slide.url}
+                type="button"
+                onClick={() => setHeroSlideIdx(idx)}
+                aria-label={`View slide ${idx + 1}: ${slide.label}`}
+                className={cn(
+                  'h-1.5 rounded-full transition-all duration-500',
+                  idx === heroSlideIdx
+                    ? 'w-7 bg-gold-400'
+                    : 'w-2 bg-white/45 hover:bg-white/75'
+                )}
+              />
+            ))}
+          </div>
           <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-ivory/90">
             SERENGETI &nbsp;·&nbsp; NGORONGORO &nbsp;·&nbsp; KILIMANJARO &nbsp;·&nbsp; ZANZIBAR
           </p>
