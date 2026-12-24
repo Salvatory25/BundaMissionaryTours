@@ -36,7 +36,7 @@ export interface PublicSiteSettings {
 
 const DEFAULT_SETTINGS: PublicSiteSettings = {
   contact_email: (import.meta.env.VITE_CONTACT_EMAIL as string | undefined) || '',
-  whatsapp_number: (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '',
+  whatsapp_number: (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '255678012692',
   office_address: 'Zanzibar, Tanzania',
   legal_entity_name: 'Bunda Missionary Tours',
   hero_headline: 'DISCOVER TANZANIA',

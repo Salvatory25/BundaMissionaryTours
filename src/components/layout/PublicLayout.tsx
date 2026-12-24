@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Outlet, useLocation, useParams, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner';
-import { DemoBanner } from '@/components/layout/DemoBanner';
 import { MobileActionBar } from '@/components/layout/MobileActionBar';
 import { PublicFooter } from '@/components/layout/PublicFooter';
 import { PublicHeader } from '@/components/layout/PublicHeader';
@@ -35,7 +34,6 @@ export function PublicLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-ivory text-charcoal">
-      <DemoBanner />
       <PublicHeader lang={validLang} transparentHero={isHome} />
       <main className="flex-1 pb-16 md:pb-0">
         <Outlet context={{ lang: validLang }} />
