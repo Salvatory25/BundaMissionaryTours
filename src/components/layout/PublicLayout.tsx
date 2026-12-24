@@ -7,6 +7,7 @@ import { PublicHeader } from '@/components/layout/PublicHeader';
 import { TravelConciergeWidget } from '@/components/layout/TravelConciergeWidget';
 import { WhatsAppFloat } from '@/components/layout/WhatsAppFloat';
 import { DEFAULT_LANGUAGE, isSupportedLanguage, type SupportedLanguage } from '@/lib/i18n';
+import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 
 export function PublicLayout() {
   const { lang } = useParams<{ lang: string }>();
@@ -24,6 +25,27 @@ export function PublicLayout() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [location.pathname]);
+
+  // Privacy-friendly page view counter for Daily Website Reports (no PII, no cookies)
+  useEffect(() => {
+    if (!validLang || !isSupabaseConfigured || !supabase) return;
+    let referrerHost: string | null = null;
+    try {
+      if (document.referrer) {
+        referrerHost = new URL(document.referrer).hostname;
+      }
+    } catch {
+      referrerHost = null;
+    }
+    void supabase
+      .from('page_visits')
+      .insert({
+        path: location.pathname.slice(0, 300),
+        language: validLang,
+        referrer_host: referrerHost,
+      })
+      .then(() => undefined);
+  }, [location.pathname, validLang]);
 
   if (!validLang) {
     return <Navigate to={`/${DEFAULT_LANGUAGE}`} replace />;

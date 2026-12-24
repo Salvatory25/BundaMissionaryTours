@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link, Navigate, NavLink, Outlet } from 'react-router-dom';
 import {
   Activity,
+  BarChart3,
   BedDouble,
   Bell,
   BookOpen,
@@ -51,6 +52,7 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
     label: 'Customers & Bookings',
     items: [
       { to: '/matata', label: 'Dashboard', icon: LayoutDashboard, end: true },
+      { to: '/matata/reports', label: 'Daily Reports', icon: BarChart3 },
       { to: '/matata/inquiries', label: 'Quote Requests & Leads', icon: Inbox, permission: 'bookings.manage' },
       { to: '/matata/bookings', label: 'Bookings', icon: CalendarCheck, permission: 'bookings.manage' },
       { to: '/matata/customers', label: 'Customers', icon: Users, permission: 'customers.manage' },

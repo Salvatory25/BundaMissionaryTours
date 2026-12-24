@@ -1,17 +1,22 @@
-name: Supabase Keep-Alive Ping
+name: Daily Website Report & Database Keep-Alive
 
-# Runs every 3 days to keep the Supabase PostgreSQL database active on Free tier
-# so customer quote requests and bookings never encounter a paused database.
+# Runs every day at 04:00 UTC (07:00 AM Zanzibar / East Africa Time).
+# 1. Generates and saves a real Daily Website Report (visitors, quote requests, bookings, customers).
+# 2. Performs daily PostgreSQL reads + writes so Supabase stays active 365 days a year and never pauses.
 on:
   schedule:
-    - cron: '0 6 */3 * *'
+    - cron: '0 4 * * *'
   workflow_dispatch:
 
 jobs:
-  ping:
+  daily-report:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Supabase health-ping Edge Function
+      - name: Generate Daily Website Report & Keep Database Active
+        run: |
+          curl --fail --silent --show-error -X POST \
+            "https://zaipbouwjlwgwhylhfnc.supabase.co/functions/v1/daily-site-report"
+      - name: Verify Database Health Heartbeat
         run: |
           curl --fail --silent --show-error \
             "https://zaipbouwjlwgwhylhfnc.supabase.co/functions/v1/health-ping"

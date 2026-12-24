@@ -34,6 +34,7 @@ import { AdminMediaPage } from '@/pages/admin/AdminMediaPage';
 import { AdminTranslationsPage } from '@/pages/admin/AdminTranslationsPage';
 import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage';
 import { AdminPagesManagerPage } from '@/pages/admin/AdminPagesManagerPage';
+import { AdminReportsPage } from '@/pages/admin/AdminReportsPage';
 import { AdminModulePage } from '@/pages/admin/AdminModulesPage';
 import { DEFAULT_LANGUAGE } from '@/lib/i18n';
 
@@ -55,6 +56,7 @@ export const router = createBrowserRouter([
     element: <AdminLayout />,
     children: [
       { index: true, element: <AdminOverviewPage /> },
+      { path: 'reports', element: <AdminReportsPage /> },
       { path: 'tours', element: <AdminToursPage /> },
       { path: 'itineraries', element: <AdminItineraryBuilderPage /> },
       { path: 'destinations', element: <AdminDestinationsPage /> },
