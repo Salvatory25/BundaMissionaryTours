@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Outlet, useLocation, useParams, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CookieConsentBanner } from '@/components/layout/CookieConsentBanner';
-import { MobileActionBar } from '@/components/layout/MobileActionBar';
 import { PublicFooter } from '@/components/layout/PublicFooter';
 import { PublicHeader } from '@/components/layout/PublicHeader';
 import { TravelConciergeWidget } from '@/components/layout/TravelConciergeWidget';
@@ -35,14 +34,13 @@ export function PublicLayout() {
   return (
     <div className="min-h-screen flex flex-col bg-ivory text-charcoal">
       <PublicHeader lang={validLang} transparentHero={isHome} />
-      <main className="flex-1 pb-16 md:pb-0">
+      <main className="flex-1">
         <Outlet context={{ lang: validLang }} />
       </main>
       <PublicFooter lang={validLang} />
       <WhatsAppFloat lang={validLang} />
       <CookieConsentBanner lang={validLang} />
       <TravelConciergeWidget lang={validLang} />
-      <MobileActionBar lang={validLang} />
     </div>
   );
 }

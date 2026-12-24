@@ -282,7 +282,7 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
   return (
     <>
       {/* Top Olive Utility Bar */}
-      <div className="bg-olive-700 text-ivory-100 text-[11px] border-b border-olive-800">
+      <div className="hidden md:block bg-olive-700 text-ivory-100 text-[11px] border-b border-olive-800">
         <div className="container h-9 flex items-center justify-between gap-4">
           <div className="flex items-center gap-5">
             <span className="inline-flex items-center gap-1.5 font-medium">
@@ -374,7 +374,7 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
         onMouseLeave={() => setOpenMenu(null)}
         className="sticky top-0 z-40 w-full bg-white/98 backdrop-blur-md border-b border-ivory-300 shadow-[0_1px_10px_rgba(30,27,24,0.05)]"
       >
-        <div className="container flex h-24 items-center justify-between gap-4">
+        <div className="container flex h-16 md:h-24 items-center justify-between gap-3 md:gap-4">
           <Link
             to={buildLocalizedPath(lang, '/')}
             aria-label="Bunda Missionary Tours Home"
@@ -636,6 +636,29 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
                       {item.label}
                     </Link>
                   ))}
+                </div>
+
+                <div className="flex items-center justify-between pt-3 border-t border-ivory-300">
+                  <span className="text-[11px] font-semibold uppercase tracking-widecaps text-charcoal-500">
+                    Language
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    {SUPPORTED_LANGUAGES.map((code) => (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => handleLanguageChange(code)}
+                        className={cn(
+                          'px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide border transition-colors',
+                          code === lang
+                            ? 'bg-olive-700 text-white border-olive-700'
+                            : 'bg-ivory-100 text-charcoal-700 border-ivory-300'
+                        )}
+                      >
+                        {code}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
                 <Button

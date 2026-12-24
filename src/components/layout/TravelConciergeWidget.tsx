@@ -159,15 +159,15 @@ export function TravelConciergeWidget({ lang }: { lang: SupportedLanguage }) {
   };
 
   return (
-    <div className="fixed bottom-[4.5rem] md:bottom-5 right-4 md:right-5 z-50 flex flex-col items-end gap-3">
-      {/* Welcome Teaser Bubble (matches reference screenshot) */}
+    <div className="fixed bottom-4 right-4 md:bottom-5 md:right-5 z-50 flex flex-col items-end gap-3">
+      {/* Welcome Teaser Bubble (desktop only so mobile scrolling stays unobstructed) */}
       <AnimatePresence>
         {!open && !teaserDismissed && (
           <motion.div
             initial={{ opacity: 0, y: 10, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
-            className="relative max-w-[300px] bg-white border border-ivory-300 p-4 pr-8 shadow-xl text-xs leading-relaxed text-charcoal-700 cursor-pointer"
+            className="hidden sm:block relative max-w-[300px] bg-white border border-ivory-300 p-4 pr-8 shadow-xl text-xs leading-relaxed text-charcoal-700 cursor-pointer"
             onClick={() => setOpen(true)}
           >
             <button

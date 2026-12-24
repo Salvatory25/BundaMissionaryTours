@@ -46,7 +46,7 @@ export function CookieConsentBanner({ lang }: CookieConsentBannerProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.25 }}
-          className="fixed bottom-[4.5rem] md:bottom-5 left-4 md:left-5 z-50 w-[calc(100vw-2rem)] max-w-[360px] bg-espresso-900/95 backdrop-blur-md text-ivory-100 p-5 shadow-2xl border border-white/10 space-y-4"
+          className="fixed bottom-20 md:bottom-5 left-4 md:left-5 z-50 w-[calc(100vw-2rem)] max-w-[360px] bg-espresso-900/95 backdrop-blur-md text-ivory-100 p-5 shadow-2xl border border-white/10 space-y-4"
         >
           <div className="space-y-1.5 text-xs leading-relaxed text-ivory-200/90">
             <p>
