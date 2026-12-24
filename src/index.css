@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 39 38% 95%;
+    --foreground: 30 8% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 30 8% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 8% 14%;
+
+    --primary: 95 29% 25%;
+    --primary-foreground: 39 38% 96%;
+
+    --secondary: 38 30% 91%;
+    --secondary-foreground: 95 29% 25%;
+
+    --muted: 38 25% 90%;
+    --muted-foreground: 30 6% 42%;
+
+    --accent: 32 71% 49%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 65% 42%;
+    --destructive-foreground: 38 45% 96%;
+
+    --border: 36 22% 85%;
+    --input: 36 22% 82%;
+    --ring: 95 29% 25%;
+
+    --radius: 0.15rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-ivory text-charcoal font-sans leading-relaxed;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-editorial;
+    color: #8e6b24;
+  }
+
+  .editorial-heading-xl {
+    @apply text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold uppercase leading-[0.98] tracking-wide;
+    font-family: "Oswald", system-ui, sans-serif;
+  }
+
+  .editorial-heading-lg {
+    @apply font-sans text-2xl sm:text-3xl md:text-4xl font-bold uppercase leading-[1.15] tracking-wider;
+  }
+
+  .editorial-heading-md {
+    @apply font-sans text-xl sm:text-2xl font-bold uppercase leading-[1.2] tracking-wider;
+  }
+
+  .script-subtitle {
+    @apply text-3xl sm:text-4xl md:text-[2.75rem] leading-tight text-charcoal;
+    font-family: "Caveat", cursive;
+  }
+
+  .editorial-divider {
+    @apply h-px w-14;
+    background-color: #d48224;
+  }
+
+  .editorial-image-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(22, 27, 18, 0.25) 0%,
+      rgba(22, 27, 18, 0.12) 45%,
+      rgba(22, 27, 18, 0.72) 100%
+    );
+  }
+
+  .topo-bg {
+    background-color: #f7f3eb;
+    background-image: radial-gradient(rgba(142, 107, 36, 0.08) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  .african-motif-overlay {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .african-motif-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' opacity='0.045'%3E%3Cpath d='M12 18c6-8 16-8 22 0s-4 18-12 16c-6-2-6-10 0-12 4-1 7 2 5 6'/%3E%3Cpath d='M58 14l10 14-10 14M72 14l10 14-10 14'/%3E%3Cpath d='M96 14c8 4 12 12 8 20-4 7-14 6-16-2'/%3E%3Ccircle cx='24' cy='62' r='8'/%3E%3Ccircle cx='24' cy='62' r='3'/%3E%3Cpath d='M48 64c6-10 14-10 20 0s14 10 20 0'/%3E%3Cpath d='M98 56l10 6-10 6 10 6'/%3E%3Cpath d='M10 98l8-10 8 10 8-10 8 10'/%3E%3Cpath d='M58 92c8-6 18-2 18 8 0 8-10 12-16 6-4-4-2-10 4-10'/%3E%3Ccircle cx='98' cy='96' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='108' cy='104' r='2' fill='%23ffffff'/%3E%3Cpath d='M90 108c6-4 14-4 20 0'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      transparent 30%,
+      rgba(0, 0, 0, 0.45) 68%,
+      black 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      transparent 30%,
+      rgba(0, 0, 0, 0.45) 68%,
+      black 100%
+    );
+  }
+
+  .african-motif-overlay > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@layer utilities {
+  .bg-olive-700 {
+    background-color: #3e532e;
+  }
+  .bg-olive-800 {
+    background-color: #314224;
+  }
+  .bg-olive-800\/40 {
+    background-color: rgba(49, 66, 36, 0.4);
+  }
+  .hover\:bg-olive-800:hover {
+    background-color: #314224;
+  }
+  .hover\:bg-olive-700:hover {
+    background-color: #3e532e;
+  }
+  .text-olive-700 {
+    color: #3e532e;
+  }
+  .hover\:text-olive-700:hover {
+    color: #3e532e;
+  }
+  .border-olive-700 {
+    border-color: #3e532e;
+  }
+  .border-olive-800 {
+    border-color: #314224;
+  }
+  .bg-espresso-900 {
+    background-color: #1e1b18;
+  }
+  .bg-espresso-900\/80 {
+    background-color: rgba(30, 27, 24, 0.8);
+  }
+  .font-script {
+    font-family: "Caveat", cursive;
+  }
+  .font-display {
+    font-family: "Oswald", system-ui, sans-serif;
+  }
+}

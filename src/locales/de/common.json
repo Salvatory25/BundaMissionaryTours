@@ -1,0 +1,57 @@
+{
+  "brand": {
+    "name": "Bunda Missionary Tours",
+    "location": "Sansibar, Tansania",
+    "tagline": "Tansania-Safaris & Sansibar-Reiseerlebnisse"
+  },
+  "nav": {
+    "home": "Startseite",
+    "experiences": "Erlebnisse",
+    "safaris": "Wildtier-Safaris",
+    "zanzibar": "Sansibar-Auszeiten",
+    "kilimanjaro": "Kilimandscharo-Trekking",
+    "cultural": "Kulturerlebnisse",
+    "tailorMade": "Maßgeschneiderte Reisen",
+    "destinations": "Reiseziele",
+    "journal": "Reisejournal",
+    "travelInfo": "Reiseinfos",
+    "gallery": "Galerie",
+    "about": "Über Uns",
+    "faq": "FAQ",
+    "contact": "Kontakt",
+    "planJourney": "Reise Planen",
+    "bookNow": "Tour Buchen"
+  },
+  "hero": {
+    "eyebrow": "Sansibar & Tansania",
+    "headline": "Entdecken Sie Tansania. Erleben Sie Afrika.",
+    "subheadline": "Sorgfältig zusammengestellte Wildtier-Safaris, Sansibar-Inselreisen und Kilimandscharo-Expeditionen – geplant vor Ort auf Sansibar.",
+    "exploreCta": "Erlebnisse Entdecken",
+    "planCta": "Reise Planen"
+  },
+  "common": {
+    "viewTour": "Tour Ansehen",
+    "exploreDestination": "Reiseziel Entdecken",
+    "requestQuote": "Angebot Anfordern",
+    "days": "Tage",
+    "nights": "Nächte",
+    "learnMore": "Mehr Erfahren",
+    "backToAll": "Zurück zur Übersicht",
+    "demoLabel": "Beispielvorschau — Kundendaten ausstehend",
+    "demoNotice": "Vorschaumodus: Beispieltexte und Platzhalter werden angezeigt, bis offizielle Bilder, Kontaktdaten und Preise von Bunda Missionary Tours vorliegen."
+  },
+  "footer": {
+    "description": "Mit Sitz auf Sansibar, Tansania, gestaltet Bunda Missionary Tours individuelle Wildtier-Safaris, Inselurlaube, Bergtouren und authentische Kulturreisen.",
+    "explore": "Entdecken",
+    "experiences": "Erlebnisse",
+    "contact": "Kontakt",
+    "newsletterTitle": "Reisejournal & Neuigkeiten",
+    "newsletterSubtitle": "Saisonale Reiseeinblicke aus Sansibar und Tansania.",
+    "newsletterPlaceholder": "Ihre E-Mail-Adresse",
+    "subscribe": "Abonnieren",
+    "privacy": "Datenschutz",
+    "terms": "AGB",
+    "adminPortal": "Mitarbeiterportal",
+    "rights": "Alle Rechte vorbehalten."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "brand": {
+    "name": "Bunda Missionary Tours",
+    "location": "Zanzibar, Tanzanie",
+    "tagline": "Safaris en Tanzanie & Expériences à Zanzibar"
+  },
+  "nav": {
+    "home": "Accueil",
+    "experiences": "Expériences",
+    "safaris": "Safaris Animaliers",
+    "zanzibar": "Séjours à Zanzibar",
+    "kilimanjaro": "Ascension du Kilimandjaro",
+    "cultural": "Expériences Culturelles",
+    "tailorMade": "Voyages Sur Mesure",
+    "destinations": "Destinations",
+    "journal": "Carnet de Voyage",
+    "travelInfo": "Infos Pratiques",
+    "gallery": "Galerie",
+    "about": "À Propos",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "planJourney": "Planifier Votre Voyage",
+    "bookNow": "Réserver"
+  },
+  "hero": {
+    "eyebrow": "Zanzibar & Tanzanie",
+    "headline": "Découvrez la Tanzanie. Vivez l'Afrique.",
+    "subheadline": "Safaris animaliers, séjours insulaires à Zanzibar et expéditions au Kilimandjaro conçus avec soin depuis notre base à Zanzibar.",
+    "exploreCta": "Explorer les Expériences",
+    "planCta": "Planifier Votre Voyage"
+  },
+  "common": {
+    "viewTour": "Voir le Circuit",
+    "exploreDestination": "Explorer la Destination",
+    "requestQuote": "Demander un Devis",
+    "days": "Jours",
+    "nights": "Nuits",
+    "learnMore": "En Savoir Plus",
+    "backToAll": "Retour à la liste",
+    "demoLabel": "Aperçu Exemple — Données Client en Attente",
+    "demoNotice": "Mode Aperçu : Des textes et images d'exemple sont affichés en attendant les visuels, coordonnées et tarifs officiels de Bunda Missionary Tours."
+  },
+  "footer": {
+    "description": "Basée à Zanzibar, en Tanzanie, Bunda Missionary Tours crée des safaris personnalisés, des séjours balnéaires, des treks et des rencontres culturelles authentiques.",
+    "explore": "Explorer",
+    "experiences": "Expériences",
+    "contact": "Contact",
+    "newsletterTitle": "Carnet de Voyage",
+    "newsletterSubtitle": "Conseils saisonniers depuis Zanzibar et la Tanzanie.",
+    "newsletterPlaceholder": "Votre adresse e-mail",
+    "subscribe": "S'inscrire",
+    "privacy": "Politique de Confidentialité",
+    "terms": "Conditions Générales",
+    "adminPortal": "Espace Équipe",
+    "rights": "Tous droits réservés."
+  }
+}

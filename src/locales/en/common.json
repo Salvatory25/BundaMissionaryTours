@@ -1,0 +1,57 @@
+{
+  "brand": {
+    "name": "Bunda Missionary Tours",
+    "location": "Zanzibar, Tanzania",
+    "tagline": "Tanzania Safaris & Zanzibar Travel Experiences"
+  },
+  "nav": {
+    "home": "Home",
+    "experiences": "Experiences",
+    "safaris": "Wildlife Safaris",
+    "zanzibar": "Zanzibar Escapes",
+    "kilimanjaro": "Kilimanjaro Trekking",
+    "cultural": "Cultural Experiences",
+    "tailorMade": "Tailor-Made Tours",
+    "destinations": "Destinations",
+    "journal": "Travel Journal",
+    "travelInfo": "Travel Info",
+    "gallery": "Gallery",
+    "about": "About Us",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "planJourney": "Plan Your Journey",
+    "bookNow": "Book a Tour"
+  },
+  "hero": {
+    "eyebrow": "Zanzibar & Tanzania",
+    "headline": "Discover Tanzania. Experience Africa.",
+    "subheadline": "Thoughtfully crafted wildlife safaris, Zanzibar island escapes, and Mount Kilimanjaro expeditions planned from our base in Zanzibar.",
+    "exploreCta": "Explore Experiences",
+    "planCta": "Plan Your Journey"
+  },
+  "common": {
+    "viewTour": "View Experience",
+    "exploreDestination": "Explore Destination",
+    "requestQuote": "Request Quotation",
+    "days": "Days",
+    "nights": "Nights",
+    "learnMore": "Learn More",
+    "backToAll": "Back to all",
+    "demoLabel": "Sample Preview — Pending Client Data",
+    "demoNotice": "Preview Mode: Sample photography, placeholder contact details, and draft tour copy are shown until verified Bunda Missionary Tours assets and pricing are supplied."
+  },
+  "footer": {
+    "description": "Based in Zanzibar, Tanzania, Bunda Missionary Tours crafts personalized wildlife safaris, island holidays, mountain treks, and authentic cultural journeys across East Africa.",
+    "explore": "Explore",
+    "experiences": "Experiences",
+    "contact": "Contact",
+    "newsletterTitle": "Travel Journal & Updates",
+    "newsletterSubtitle": "Seasonal travel insights from Zanzibar and Tanzania.",
+    "newsletterPlaceholder": "Your email address",
+    "subscribe": "Subscribe",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "adminPortal": "Staff Portal",
+    "rights": "All rights reserved."
+  }
+}

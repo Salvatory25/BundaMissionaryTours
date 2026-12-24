@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://bundamissionarytours.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bundamissionarytours.com/en" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bundamissionarytours.com/fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://bundamissionarytours.com/de" />
+  </url>
+  <url>
+    <loc>https://bundamissionarytours.com/en/safaris</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bundamissionarytours.com/en/safaris" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bundamissionarytours.com/fr/safaris" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://bundamissionarytours.com/de/safaris" />
+  </url>
+  <url>
+    <loc>https://bundamissionarytours.com/en/zanzibar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bundamissionarytours.com/en/zanzibar" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bundamissionarytours.com/fr/zanzibar" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://bundamissionarytours.com/de/zanzibar" />
+  </url>
+  <url>
+    <loc>https://bundamissionarytours.com/en/kilimanjaro</loc>
+  </url>
+  <url>
+    <loc>https://bundamissionarytours.com/en/destinations</loc>
+  </url>
+  <url>
+    <loc>https://bundamissionarytours.com/en/tailor-made</loc>
+  </url>
+  <url>
+    <loc>https://bundamissionarytours.com/en/about</loc>
+  </url>
+  <url>
+    <loc>https://bundamissionarytours.com/en/contact</loc>
+  </url>
+</urlset>
