@@ -148,6 +148,30 @@ export function HomePage() {
     }
   }, [safeSlideIdx, heroSlides]);
 
+  const chapters = useMemo(() => {
+    const keys = ['chapter_1_image', 'chapter_2_image', 'chapter_3_image', 'chapter_4_image'] as const;
+    return CHAPTER_LIST.map((ch, idx) => {
+      const k = keys[idx];
+      const override = page?.[k];
+      return {
+        ...ch,
+        image: override !== undefined ? override : ch.image,
+      };
+    });
+  }, [page]);
+
+  const introImage =
+    page?.intro_image !== undefined
+      ? page.intro_image
+      : 'https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1400&q=80';
+
+  const faqImage =
+    page?.faq_image !== undefined
+      ? page.faq_image
+      : 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1400&q=80';
+
+  const guideImage = page?.guide_image || '';
+
   const tours = toursData?.tours ?? [];
   const faqs = faqsData?.faqs ?? [];
   const monthName = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(new Date());
@@ -322,24 +346,29 @@ export function HomePage() {
 
       {/* 3. Split 50/50 Editorial Chapters ("Four chapters, explore in any order") */}
       <section id="chapters" className="grid grid-cols-1 lg:grid-cols-12 bg-ivory-100 overflow-hidden">
-        <div className="lg:col-span-5 relative min-h-[360px] lg:min-h-[600px] overflow-hidden bg-espresso-900">
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={CHAPTER_LIST[activeChapterIdx].image}
-              src={CHAPTER_LIST[activeChapterIdx].image}
-              alt={CHAPTER_LIST[activeChapterIdx].title}
-              initial={{ opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </AnimatePresence>
-        </div>
+        {chapters[activeChapterIdx]?.image && (
+          <div className="lg:col-span-5 relative min-h-[360px] lg:min-h-[600px] overflow-hidden bg-espresso-900">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={chapters[activeChapterIdx].image}
+                src={chapters[activeChapterIdx].image}
+                alt={chapters[activeChapterIdx].title}
+                initial={{ opacity: 0, scale: 1.04 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </AnimatePresence>
+          </div>
+        )}
 
         <ScrollReveal
           direction="right"
-          className="lg:col-span-7 p-8 sm:p-14 lg:p-20 flex flex-col justify-center space-y-8"
+          className={cn(
+            chapters[activeChapterIdx]?.image ? 'lg:col-span-7' : 'lg:col-span-12 max-w-4xl mx-auto w-full',
+            'p-8 sm:p-14 lg:p-20 flex flex-col justify-center space-y-8'
+          )}
         >
           <div className="space-y-1">
             <h2 className="editorial-heading-lg text-gold-600">CONTENTS</h2>
@@ -350,7 +379,7 @@ export function HomePage() {
           </div>
 
           <div className="divide-y divide-ivory-300 border-t border-ivory-300">
-            {CHAPTER_LIST.map((ch, idx) => (
+            {chapters.map((ch, idx) => (
               <Link
                 key={ch.numeral}
                 to={buildLocalizedPath(lang, ch.path)}
@@ -385,25 +414,27 @@ export function HomePage() {
 
       {/* 4. Split 50/50 Editorial Introduction With Drop-Cap */}
       <section className="grid grid-cols-1 lg:grid-cols-12 bg-white overflow-hidden">
-        <ScrollReveal
-          direction="left"
-          className="lg:col-span-6 relative min-h-[380px] lg:min-h-[580px] overflow-hidden bg-espresso-900"
-        >
-          <img
-            src={
-              page?.intro_image ||
-              'https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1400&q=80'
-            }
-            alt="Tanzania lion on the savannah"
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        </ScrollReveal>
+        {introImage && (
+          <ScrollReveal
+            direction="left"
+            className="lg:col-span-6 relative min-h-[380px] lg:min-h-[580px] overflow-hidden bg-espresso-900"
+          >
+            <img
+              src={introImage}
+              alt="Tanzania wildlife on the savannah"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </ScrollReveal>
+        )}
 
         <ScrollReveal
           direction="right"
           delay={0.1}
-          className="lg:col-span-6 p-8 sm:p-14 lg:p-20 flex flex-col justify-center space-y-6"
+          className={cn(
+            introImage ? 'lg:col-span-6' : 'lg:col-span-12 max-w-4xl mx-auto w-full',
+            'p-8 sm:p-14 lg:p-20 flex flex-col justify-center space-y-6'
+          )}
         >
           <div className="space-y-1">
             <h2 className="editorial-heading-lg text-gold-600">
@@ -521,32 +552,34 @@ export function HomePage() {
       </section>
 
       {/* 7. Interactive Wildlife Guide ("Who You Might Meet") */}
-      <HomeWildlifeSection lang={lang} />
+      <HomeWildlifeSection lang={lang} pageImages={page} />
 
       {/* 8. Interactive Month-by-Month Great Migration Tracker */}
       <HomeMigrationTracker lang={lang} />
 
-      {/* 9. Split 50/50 Zanzibar Dhow Photo + Interactive FAQ Accordion */}
+      {/* 9. Split 50/50 Photo + Interactive FAQ Accordion */}
       <section className="grid grid-cols-1 lg:grid-cols-12 bg-ivory-100 border-t border-ivory-300 overflow-hidden">
-        <ScrollReveal
-          direction="left"
-          className="lg:col-span-6 relative min-h-[360px] lg:min-h-[560px] overflow-hidden bg-espresso-900"
-        >
-          <img
-            src={
-              page?.faq_image ||
-              'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1400&q=80'
-            }
-            alt="Traditional wooden dhow boats on Zanzibar white-sand beach"
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        </ScrollReveal>
+        {faqImage && (
+          <ScrollReveal
+            direction="left"
+            className="lg:col-span-6 relative min-h-[360px] lg:min-h-[560px] overflow-hidden bg-espresso-900"
+          >
+            <img
+              src={faqImage}
+              alt="Tanzania and Zanzibar travel scenery"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </ScrollReveal>
+        )}
 
         <ScrollReveal
           direction="right"
           delay={0.1}
-          className="lg:col-span-6 p-8 sm:p-14 lg:p-20 flex flex-col justify-center space-y-6"
+          className={cn(
+            faqImage ? 'lg:col-span-6' : 'lg:col-span-12 max-w-4xl mx-auto w-full',
+            'p-8 sm:p-14 lg:p-20 flex flex-col justify-center space-y-6'
+          )}
         >
           <div className="space-y-1">
             <h2 className="editorial-heading-lg text-gold-600">
@@ -600,21 +633,33 @@ export function HomePage() {
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <ScrollReveal direction="left" className="lg:col-span-5 flex justify-center">
-              <div className="relative bg-espresso-900 border border-gold-300/30 p-8 w-full max-w-sm shadow-2xl space-y-6 text-center">
-                <img
-                  src="/assets/bunda-logo.png"
-                  alt="Bunda Missionary Tours"
-                  className="h-20 w-20 object-contain mx-auto"
-                />
-                <div className="space-y-1">
-                  <p className="font-script text-2xl text-gold-300">Zanzibar &amp; Tanzania</p>
-                  <p className="font-display text-3xl uppercase tracking-wide text-white">
-                    Your Tanzania Travel Guide
+              <div className="relative bg-espresso-900 border border-gold-300/30 w-full max-w-sm shadow-2xl overflow-hidden text-center">
+                {guideImage && (
+                  <div className="aspect-[16/10] w-full overflow-hidden">
+                    <img
+                      src={guideImage}
+                      alt="Your Tanzania Travel Guide"
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                )}
+                <div className="p-8 space-y-6">
+                  <img
+                    src="/assets/bunda-logo.png"
+                    alt="Bunda Missionary Tours"
+                    className="h-20 w-20 object-contain mx-auto"
+                  />
+                  <div className="space-y-1">
+                    <p className="font-script text-2xl text-gold-300">Arusha &amp; Zanzibar</p>
+                    <p className="font-display text-3xl uppercase tracking-wide text-white">
+                      Your Tanzania Travel Guide
+                    </p>
+                  </div>
+                  <p className="text-xs text-ivory-200/75 leading-relaxed">
+                    Seasons · Visas · Packing · Safari &amp; Zanzibar Logistics
                   </p>
                 </div>
-                <p className="text-xs text-ivory-200/75 leading-relaxed">
-                  Seasons · Visas · Packing · Safari &amp; Zanzibar Logistics
-                </p>
               </div>
             </ScrollReveal>
 

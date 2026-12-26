@@ -66,7 +66,41 @@ export const EDITABLE_PAGES: EditablePageDef[] = [
         ],
       },
       {
-        title: '3. Story Introduction ("A Word From Arusha")',
+        title: '3. Four Chapters Section ("Explore in Any Order")',
+        description: 'Photos displayed alongside each of the 4 experience chapters on your homepage.',
+        fields: [
+          {
+            key: 'chapter_1_image',
+            label: 'Chapter I — The Plains (Safaris) Photo',
+            type: 'image',
+            defaultValue:
+              'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=80',
+          },
+          {
+            key: 'chapter_2_image',
+            label: 'Chapter II — The Island (Zanzibar) Photo',
+            type: 'image',
+            defaultValue:
+              'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1400&q=80',
+          },
+          {
+            key: 'chapter_3_image',
+            label: 'Chapter III — The Mountain (Kilimanjaro) Photo',
+            type: 'image',
+            defaultValue:
+              'https://images.unsplash.com/photo-1609198092458-38a293c7ac4b?auto=format&fit=crop&w=1400&q=80',
+          },
+          {
+            key: 'chapter_4_image',
+            label: 'Chapter IV — Living Culture Photo',
+            type: 'image',
+            defaultValue:
+              'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1400&q=80',
+          },
+        ],
+      },
+      {
+        title: '4. Story Introduction ("A Word From Arusha")',
         fields: [
           { key: 'intro_heading', label: 'Section Heading', type: 'text', defaultValue: 'A JOURNEY WORTH LIVING' },
           { key: 'intro_script', label: 'Script Subtitle', type: 'text', defaultValue: 'A word from Arusha' },
@@ -94,13 +128,54 @@ export const EDITABLE_PAGES: EditablePageDef[] = [
         ],
       },
       {
-        title: '4. FAQ Section Photo & Headings',
+        title: '5. Wildlife Showcase ("Who You Might Meet")',
+        description: 'Manage the wildlife photos shown in the Big Five showcase on your homepage.',
+        fields: [
+          {
+            key: 'wildlife_lion_image',
+            label: 'Lion (Simba) Photo',
+            type: 'image',
+            defaultValue:
+              'https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=900&q=80',
+          },
+          {
+            key: 'wildlife_leopard_image',
+            label: 'Leopard (Chui) Photo',
+            type: 'image',
+            defaultValue:
+              'https://images.unsplash.com/photo-1456926631375-92c8ce872def?auto=format&fit=crop&w=900&q=80',
+          },
+          {
+            key: 'wildlife_elephant_image',
+            label: 'African Elephant (Tembo) Photo',
+            type: 'image',
+            defaultValue:
+              'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=900&q=80',
+          },
+          {
+            key: 'wildlife_buffalo_image',
+            label: 'Cape Buffalo (Nyati) Photo',
+            type: 'image',
+            defaultValue:
+              'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80',
+          },
+          {
+            key: 'wildlife_rhino_image',
+            label: 'Black Rhino (Kifaru) Photo',
+            type: 'image',
+            defaultValue:
+              'https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=900&q=80',
+          },
+        ],
+      },
+      {
+        title: '6. FAQ Section Photo & Headings',
         fields: [
           { key: 'faq_heading', label: 'FAQ Heading', type: 'text', defaultValue: 'BEFORE YOU BEGIN' },
           { key: 'faq_script', label: 'FAQ Script Subtitle', type: 'text', defaultValue: 'What travelers ask us first' },
           {
             key: 'faq_image',
-            label: 'Left Side Zanzibar Photo',
+            label: 'Left Side Photo',
             type: 'image',
             defaultValue:
               'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1400&q=80',
@@ -108,7 +183,7 @@ export const EDITABLE_PAGES: EditablePageDef[] = [
         ],
       },
       {
-        title: '5. Bottom Travel Guide Banner',
+        title: '7. Bottom Travel Guide Banner',
         fields: [
           { key: 'guide_heading', label: 'Banner Heading', type: 'text', defaultValue: 'YOUR TANZANIA TRAVEL GUIDE' },
           { key: 'guide_script', label: 'Banner Script Line', type: 'text', defaultValue: 'Everything you need before you fly' },
@@ -118,6 +193,13 @@ export const EDITABLE_PAGES: EditablePageDef[] = [
             type: 'textarea',
             defaultValue:
               'Explore our practical planning pages covering the best months for wildlife and Zanzibar beaches, entry visas, packing lists for bush flights, and how custom quotations work.',
+          },
+          {
+            key: 'guide_image',
+            label: 'Travel Guide Card Photo (Optional)',
+            type: 'image',
+            hint: 'Add a cover photo for the Travel Guide card, or remove it to show the classic Bunda emblem card.',
+            defaultValue: '',
           },
         ],
       },

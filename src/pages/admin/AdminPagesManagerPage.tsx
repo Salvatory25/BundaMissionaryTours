@@ -394,29 +394,48 @@ export function AdminPagesManagerPage() {
                   return (
                     <div key={field.key} className="space-y-2">
                       <Label>{field.label}</Label>
+                      {field.hint && (
+                        <p className="text-xs text-charcoal-500">{field.hint}</p>
+                      )}
                       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 border border-ivory-300 bg-ivory-100/50 p-4">
                         <div className="h-28 w-44 shrink-0 overflow-hidden bg-espresso-900 border border-ivory-300">
                           {val ? (
                             <img src={val} alt={field.label} className="h-full w-full object-cover" />
                           ) : (
                             <div className="h-full flex items-center justify-center text-xs text-ivory-300">
-                              No photo
+                              No photo set
                             </div>
                           )}
                         </div>
                         <div className="space-y-2.5 flex-1">
                           <p className="text-xs text-charcoal-500">
-                            Choose a replacement photo from your gallery or upload a brand-new picture from your computer.
+                            {val
+                              ? 'Change this photo from your gallery, upload a new picture, or remove it from this section.'
+                              : 'No photo is currently shown here. Click Add Photo to pick from your gallery or upload one.'}
                           </p>
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() => setPickerTarget({ kind: 'single', fieldKey: field.key })}
-                          >
-                            <ImageIcon className="h-3.5 w-3.5" />
-                            Change Photo
-                          </Button>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={() => setPickerTarget({ kind: 'single', fieldKey: field.key })}
+                            >
+                              <ImageIcon className="h-3.5 w-3.5" />
+                              {val ? 'Change Photo' : 'Add Photo'}
+                            </Button>
+                            {val && (
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                className="text-destructive hover:text-destructive hover:bg-red-50"
+                                onClick={() => setValues((prev) => ({ ...prev, [field.key]: '' }))}
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                                Remove Photo
+                              </Button>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </div>

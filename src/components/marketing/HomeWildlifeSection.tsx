@@ -107,9 +107,34 @@ const WILDLIFE_DATA: Record<
   ],
 };
 
-export function HomeWildlifeSection({ lang }: { lang: SupportedLanguage }) {
+export function HomeWildlifeSection({
+  lang,
+  pageImages,
+}: {
+  lang: SupportedLanguage;
+  pageImages?: Record<string, string>;
+}) {
   const [activeTab, setActiveTab] = useState<WildlifeCategory>('big-five');
-  const animals = WILDLIFE_DATA[activeTab];
+
+  const resolveImage = (key: string | undefined, fallback: string) => {
+    if (!key || !pageImages || pageImages[key] === undefined) return fallback;
+    return pageImages[key];
+  };
+
+  const keyByName: Record<string, string> = {
+    Lion: 'wildlife_lion_image',
+    Leopard: 'wildlife_leopard_image',
+    'African Elephant': 'wildlife_elephant_image',
+    'Cape Buffalo': 'wildlife_buffalo_image',
+    'Black Rhino': 'wildlife_rhino_image',
+  };
+
+  const animals = WILDLIFE_DATA[activeTab]
+    .map((animal) => ({
+      ...animal,
+      image: resolveImage(keyByName[animal.name], animal.image),
+    }))
+    .filter((animal) => Boolean(animal.image));
 
   return (
     <section className="bg-ivory py-14 lg:py-28">
