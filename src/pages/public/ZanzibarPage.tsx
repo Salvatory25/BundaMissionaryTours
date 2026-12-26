@@ -39,7 +39,7 @@ export function ZanzibarPage() {
     <>
       <SeoHead
         title="Zanzibar Experiences"
-        description="Zanzibar beach holidays, Stone Town heritage walks, spice tours, and Safari & Zanzibar packages planned locally from Zanzibar."
+        description="Zanzibar beach holidays, Stone Town heritage walks, spice tours, and Safari & Zanzibar packages planned by our team in Arusha, Tanzania."
         lang={lang}
         canonicalPath="/zanzibar"
       />
@@ -50,7 +50,7 @@ export function ZanzibarPage() {
         title={page?.hero_title || 'Zanzibar Experiences'}
         subtitle={
           page?.hero_subtitle ||
-          'From Stone Town’s living Swahili heritage to tranquil Indian Ocean beaches — curated from our base in Zanzibar.'
+          'From Stone Town’s living Swahili heritage to tranquil Indian Ocean beaches — curated by our team in Arusha, Tanzania.'
         }
         image={
           page?.hero_image ||

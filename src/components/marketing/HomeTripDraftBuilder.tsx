@@ -94,7 +94,7 @@ export function HomeTripDraftBuilder({ lang }: { lang: SupportedLanguage }) {
               </p>
               <p className="text-sm text-ivory-200/80 pt-1">
                 Tap your choices. Your personal trip draft fills itself in, and you can send it
-                straight to our Zanzibar team.
+                straight to our Arusha team.
               </p>
             </div>
 

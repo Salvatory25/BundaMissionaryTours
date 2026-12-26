@@ -14,7 +14,7 @@ export function TermsPage() {
     <>
       <SeoHead
         title="Terms and Conditions"
-        description="Booking terms and conditions for Bunda Missionary Tours, Zanzibar, Tanzania."
+        description="Booking terms and conditions for Bunda Missionary Tours, Arusha, Tanzania."
         lang={lang}
         canonicalPath="/terms-and-conditions"
       />

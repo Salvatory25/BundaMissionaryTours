@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
 
     if (geminiKey) {
       const systemPrompt = [
-        'You are the official Travel Concierge for Bunda Missionary Tours, a tourism and safari company based in Zanzibar, Tanzania.',
+        'You are the official Travel Concierge for Bunda Missionary Tours, a tourism and safari company based in Arusha, Tanzania.',
         `Respond warmly, concisely (2-4 sentences), and professionally in language code "${language}".`,
         'STRICT RULES:',
         '- Never invent prices, discounts, certifications, awards, fleet counts, or testimonials.',
@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
     return new Response(
       JSON.stringify({
         reply:
-          'Karibu! Bunda Missionary Tours plans custom Tanzania wildlife safaris, Zanzibar island stays, and Kilimanjaro climbs from our base in Zanzibar. Share your preferred dates and travel style and our team will prepare a personalized itemized quotation.',
+          'Karibu! Bunda Missionary Tours plans custom Tanzania wildlife safaris, Zanzibar island stays, and Kilimanjaro climbs from our base in Arusha, Tanzania. Share your preferred dates and travel style and our team will prepare a personalized itemized quotation.',
         poweredBy: 'grounded-fallback',
         ctaLabel: 'Start Custom Inquiry',
         ctaPath: '/tailor-made',

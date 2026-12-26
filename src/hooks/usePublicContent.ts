@@ -37,12 +37,12 @@ export interface PublicSiteSettings {
 const DEFAULT_SETTINGS: PublicSiteSettings = {
   contact_email: (import.meta.env.VITE_CONTACT_EMAIL as string | undefined) || '',
   whatsapp_number: (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '255678012692',
-  office_address: 'Zanzibar, Tanzania',
+  office_address: 'Arusha, Tanzania',
   legal_entity_name: 'Bunda Missionary Tours',
   hero_headline: 'DISCOVER TANZANIA',
   hero_script_line: 'Experience Africa',
   hero_subheadline:
-    'Thoughtfully crafted wildlife safaris, Zanzibar island escapes, and Mount Kilimanjaro expeditions planned from our base in Zanzibar.',
+    'Thoughtfully crafted wildlife safaris, Zanzibar island escapes, and Mount Kilimanjaro expeditions planned from our base in Arusha, Tanzania.',
   hero_image_url:
     'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2000&q=85',
   about_story: '',
@@ -51,7 +51,7 @@ const DEFAULT_SETTINGS: PublicSiteSettings = {
   youtube_url: '',
   seo_default_title: 'Bunda Missionary Tours | Tanzania Safaris & Zanzibar Experiences',
   seo_default_description:
-    'Bunda Missionary Tours — Zanzibar-based Tanzania safari, Kilimanjaro trekking, and tailor-made African travel experiences.',
+    'Bunda Missionary Tours — Arusha-based Tanzania safari, Kilimanjaro trekking, and tailor-made African travel experiences.',
   ga_measurement_id: (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined) || '',
   isLiveConfigured: false,
 };

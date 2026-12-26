@@ -62,7 +62,7 @@ export function FaqPage() {
           <div className="mt-12 border border-ivory-300 bg-ivory-200/60 p-8 text-center space-y-4">
             <h3 className="font-serif text-2xl text-forest-950">Still Have Questions?</h3>
             <p className="text-sm text-charcoal-600">
-              Our Zanzibar team is happy to answer any specific questions about dates, parks, or
+              Our Arusha team is happy to answer any specific questions about dates, parks, or
               family logistics.
             </p>
             <Button asChild variant="primary">

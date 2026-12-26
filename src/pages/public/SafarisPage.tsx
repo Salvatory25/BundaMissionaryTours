@@ -168,7 +168,7 @@ export function SafarisPage() {
                   Don’t see your exact route?
                 </p>
                 <p className="text-xs leading-relaxed text-charcoal-600">
-                  Every journey here is a first draft. Share your wish list and our Zanzibar team
+                  Every journey here is a first draft. Share your wish list and our Arusha team
                   will tailor a private itinerary for you.
                 </p>
                 <Button
@@ -407,7 +407,7 @@ export function SafarisPage() {
           </p>
           <p className="text-sm sm:text-base text-white/90">
             A honeymoon, a family safari, a Kilimanjaro summit, and Zanzibar together. Share your
-            idea with our Zanzibar team.
+            idea with our Arusha team.
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-3">
             <Button

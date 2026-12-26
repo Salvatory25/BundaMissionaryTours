@@ -14,7 +14,7 @@ export function PrivacyPolicyPage() {
     <>
       <SeoHead
         title="Privacy Policy"
-        description="Privacy Policy for Bunda Missionary Tours, Zanzibar, Tanzania."
+        description="Privacy Policy for Bunda Missionary Tours, Arusha, Tanzania."
         lang={lang}
         canonicalPath="/privacy-policy"
       />
@@ -35,7 +35,7 @@ export function PrivacyPolicyPage() {
           <Badge variant="demo">Editable in Admin → All Website Pages</Badge>
           <p className="whitespace-pre-line">
             {page?.body_text ||
-              'Bunda Missionary Tours (Zanzibar, Tanzania) respects your privacy and handles personal traveler data solely for responding to inquiries, preparing travel quotations, coordinating national park permits and hotel reservations, and providing customer support.'}
+              'Bunda Missionary Tours (Arusha, Tanzania) respects your privacy and handles personal traveler data solely for responding to inquiries, preparing travel quotations, coordinating national park permits and hotel reservations, and providing customer support.'}
           </p>
           <h2 className="font-serif text-2xl text-forest-950 pt-2">Information We Collect</h2>
           <p>

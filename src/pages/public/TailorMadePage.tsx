@@ -147,7 +147,7 @@ export function TailorMadePage() {
         title={page?.hero_title || 'Plan Your Journey'}
         subtitle={
           page?.hero_subtitle ||
-          'Share your travel dates, desired experiences, and preferences. Our Zanzibar team will prepare a personalized itinerary and itemized quotation.'
+          'Share your travel dates, desired experiences, and preferences. Our Arusha team will prepare a personalized itinerary and itemized quotation.'
         }
         image={
           page?.hero_image ||

@@ -40,7 +40,7 @@ export const EDITABLE_PAGES: EditablePageDef[] = [
             label: 'Short Welcome Message',
             type: 'textarea',
             defaultValue:
-              'Thoughtfully crafted wildlife safaris, Zanzibar island escapes, and Mount Kilimanjaro expeditions planned from our base in Zanzibar.',
+              'Thoughtfully crafted wildlife safaris, Zanzibar island escapes, and Mount Kilimanjaro expeditions planned from our base in Arusha, Tanzania.',
           },
           {
             key: 'hero_images',
@@ -66,16 +66,16 @@ export const EDITABLE_PAGES: EditablePageDef[] = [
         ],
       },
       {
-        title: '3. Story Introduction ("A Word From Zanzibar")',
+        title: '3. Story Introduction ("A Word From Arusha")',
         fields: [
           { key: 'intro_heading', label: 'Section Heading', type: 'text', defaultValue: 'A JOURNEY WORTH LIVING' },
-          { key: 'intro_script', label: 'Script Subtitle', type: 'text', defaultValue: 'A word from Zanzibar' },
+          { key: 'intro_script', label: 'Script Subtitle', type: 'text', defaultValue: 'A word from Arusha' },
           {
             key: 'intro_paragraph_1',
             label: 'First Paragraph',
             type: 'textarea',
             defaultValue:
-              'Bunda Missionary Tours welcomes international travelers from our home base in Zanzibar, Tanzania. Rather than handing you a rigid off-the-shelf itinerary, we start with your dates, your travel companions, and the landscapes you most want to experience — and craft the journey around them.',
+              'Bunda Missionary Tours welcomes international travelers from our home base in Arusha, Tanzania. Rather than handing you a rigid off-the-shelf itinerary, we start with your dates, your travel companions, and the landscapes you most want to experience — and craft the journey around them.',
           },
           {
             key: 'intro_paragraph_2',
@@ -138,7 +138,7 @@ export const EDITABLE_PAGES: EditablePageDef[] = [
             label: 'Banner Subtitle',
             type: 'textarea',
             defaultValue:
-              'Grounded in Zanzibar, Tanzania — creating thoughtful safari, island, mountain, and cultural journeys for international travelers.',
+              'Grounded in Arusha, Tanzania — creating thoughtful safari, island, mountain, and cultural journeys for international travelers.',
           },
           {
             key: 'hero_image',
@@ -153,7 +153,7 @@ export const EDITABLE_PAGES: EditablePageDef[] = [
             label: 'Company Story Text',
             type: 'textarea',
             defaultValue:
-              'Bunda Missionary Tours is a tourism and safari company based in Zanzibar, Tanzania. We specialize in helping couples, families, solo explorers, and private groups experience the natural beauty and cultural richness of Tanzania with clarity and personal care.',
+              'Bunda Missionary Tours is a tourism and safari company based in Arusha, Tanzania. We specialize in helping couples, families, solo explorers, and private groups experience the natural beauty and cultural richness of Tanzania with clarity and personal care.',
           },
         ],
       },
@@ -202,7 +202,7 @@ export const EDITABLE_PAGES: EditablePageDef[] = [
             label: 'Banner Subtitle',
             type: 'textarea',
             defaultValue:
-              'From Stone Town’s living Swahili heritage to tranquil Indian Ocean beaches — curated from our base in Zanzibar.',
+              'From Stone Town’s living Swahili heritage to tranquil Indian Ocean beaches — curated by our team in Arusha, Tanzania.',
           },
           {
             key: 'hero_image',
@@ -314,7 +314,7 @@ export const EDITABLE_PAGES: EditablePageDef[] = [
             label: 'Banner Subtitle',
             type: 'textarea',
             defaultValue:
-              'Share your travel dates, desired experiences, and preferences. Our Zanzibar team will prepare a personalized itinerary and itemized quotation.',
+              'Share your travel dates, desired experiences, and preferences. Our Arusha team will prepare a personalized itinerary and itemized quotation.',
           },
           {
             key: 'hero_image',
@@ -453,7 +453,7 @@ export const EDITABLE_PAGES: EditablePageDef[] = [
             label: 'Banner Subtitle',
             type: 'textarea',
             defaultValue:
-              'Reach our team in Zanzibar, Tanzania for personalized guidance on safaris, island holidays, and group travel.',
+              'Reach our team in Arusha, Tanzania for personalized guidance on safaris, island holidays, and group travel.',
           },
           {
             key: 'hero_image',

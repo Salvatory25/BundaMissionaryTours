@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "Bunda Missionary Tours",
-    "location": "Sansibar, Tansania",
+    "location": "Arusha, Tansania",
     "tagline": "Tansania-Safaris & Sansibar-Reiseerlebnisse"
   },
   "nav": {
@@ -23,9 +23,9 @@
     "bookNow": "Tour Buchen"
   },
   "hero": {
-    "eyebrow": "Sansibar & Tansania",
+    "eyebrow": "Arusha & Tansania",
     "headline": "Entdecken Sie Tansania. Erleben Sie Afrika.",
-    "subheadline": "Sorgfältig zusammengestellte Wildtier-Safaris, Sansibar-Inselreisen und Kilimandscharo-Expeditionen – geplant vor Ort auf Sansibar.",
+    "subheadline": "Sorgfältig zusammengestellte Wildtier-Safaris, Sansibar-Inselreisen und Kilimandscharo-Expeditionen – geplant vor Ort in Arusha, Tansania.",
     "exploreCta": "Erlebnisse Entdecken",
     "planCta": "Reise Planen"
   },
@@ -41,12 +41,12 @@
     "demoNotice": "Vorschaumodus: Beispieltexte und Platzhalter werden angezeigt, bis offizielle Bilder, Kontaktdaten und Preise von Bunda Missionary Tours vorliegen."
   },
   "footer": {
-    "description": "Mit Sitz auf Sansibar, Tansania, gestaltet Bunda Missionary Tours individuelle Wildtier-Safaris, Inselurlaube, Bergtouren und authentische Kulturreisen.",
+    "description": "Mit Sitz in Arusha, Tansania, gestaltet Bunda Missionary Tours individuelle Wildtier-Safaris, Inselurlaube, Bergtouren und authentische Kulturreisen.",
     "explore": "Entdecken",
     "experiences": "Erlebnisse",
     "contact": "Kontakt",
     "newsletterTitle": "Reisejournal & Neuigkeiten",
-    "newsletterSubtitle": "Saisonale Reiseeinblicke aus Sansibar und Tansania.",
+    "newsletterSubtitle": "Saisonale Reiseeinblicke aus Arusha und ganz Tansania.",
     "newsletterPlaceholder": "Ihre E-Mail-Adresse",
     "subscribe": "Abonnieren",
     "privacy": "Datenschutz",

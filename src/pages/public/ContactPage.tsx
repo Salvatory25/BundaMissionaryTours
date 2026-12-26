@@ -39,7 +39,7 @@ export function ContactPage() {
   const { data: page } = usePageContent('contact');
   const contactEmail = settings?.contact_email || 'Pending official client email';
   const whatsappNumber = (settings?.whatsapp_number || '').replace(/[^\d]/g, '');
-  const officeAddress = settings?.office_address || 'Zanzibar, Tanzania';
+  const officeAddress = settings?.office_address || 'Arusha, Tanzania';
 
   const onSubmit = async (values: ContactFormValues) => {
     if (values.honeypot) return;
@@ -63,7 +63,7 @@ export function ContactPage() {
     <>
       <SeoHead
         title="Contact Us"
-        description="Contact Bunda Missionary Tours in Zanzibar, Tanzania for safari inquiries, Zanzibar excursions, and custom travel planning."
+        description="Contact Bunda Missionary Tours in Arusha, Tanzania for safari inquiries, Zanzibar excursions, and custom travel planning."
         lang={lang}
         canonicalPath="/contact"
       />
@@ -74,7 +74,7 @@ export function ContactPage() {
         title={page?.hero_title || 'Contact Us'}
         subtitle={
           page?.hero_subtitle ||
-          'Reach our team in Zanzibar, Tanzania for personalized guidance on safaris, island holidays, and group travel.'
+          'Reach our team in Arusha, Tanzania for personalized guidance on safaris, island holidays, and group travel.'
         }
         image={
           page?.hero_image ||
@@ -86,7 +86,7 @@ export function ContactPage() {
       <EditorialSection tone="ivory">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 space-y-6">
-            <h2 className="editorial-heading-md text-forest-950">Zanzibar Office</h2>
+            <h2 className="editorial-heading-md text-forest-950">Arusha Office</h2>
             <p className="text-sm leading-relaxed text-charcoal-600">
               We respond promptly to all international travel inquiries. Official phone, WhatsApp,
               street address, and email credentials are configurable in Website Settings.

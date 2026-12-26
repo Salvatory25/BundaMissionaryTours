@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "Bunda Missionary Tours",
-    "location": "Zanzibar, Tanzania",
+    "location": "Arusha, Tanzania",
     "tagline": "Tanzania Safaris & Zanzibar Travel Experiences"
   },
   "nav": {
@@ -23,9 +23,9 @@
     "bookNow": "Book a Tour"
   },
   "hero": {
-    "eyebrow": "Zanzibar & Tanzania",
+    "eyebrow": "Arusha & Tanzania",
     "headline": "Discover Tanzania. Experience Africa.",
-    "subheadline": "Thoughtfully crafted wildlife safaris, Zanzibar island escapes, and Mount Kilimanjaro expeditions planned from our base in Zanzibar.",
+    "subheadline": "Thoughtfully crafted wildlife safaris, Zanzibar island escapes, and Mount Kilimanjaro expeditions planned from our base in Arusha, Tanzania.",
     "exploreCta": "Explore Experiences",
     "planCta": "Plan Your Journey"
   },
@@ -41,12 +41,12 @@
     "demoNotice": "Preview Mode: Sample photography, placeholder contact details, and draft tour copy are shown until verified Bunda Missionary Tours assets and pricing are supplied."
   },
   "footer": {
-    "description": "Based in Zanzibar, Tanzania, Bunda Missionary Tours crafts personalized wildlife safaris, island holidays, mountain treks, and authentic cultural journeys across East Africa.",
+    "description": "Based in Arusha, Tanzania, Bunda Missionary Tours crafts personalized wildlife safaris, Zanzibar island holidays, mountain treks, and authentic cultural journeys across East Africa.",
     "explore": "Explore",
     "experiences": "Experiences",
     "contact": "Contact",
     "newsletterTitle": "Travel Journal & Updates",
-    "newsletterSubtitle": "Seasonal travel insights from Zanzibar and Tanzania.",
+    "newsletterSubtitle": "Seasonal travel insights from Arusha and across Tanzania.",
     "newsletterPlaceholder": "Your email address",
     "subscribe": "Subscribe",
     "privacy": "Privacy Policy",

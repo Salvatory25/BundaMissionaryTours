@@ -23,8 +23,8 @@ export function CustomerContactActions({
 }: CustomerContactActionsProps) {
   const digits = (phone || '').replace(/[^\d]/g, '');
   const greeting = referenceCode
-    ? `Hello ${fullName}, thank you for contacting Bunda Missionary Tours in Zanzibar regarding your request (${referenceCode}). How can we help you finalize your Tanzania journey?`
-    : `Hello ${fullName}, greetings from Bunda Missionary Tours in Zanzibar! We are reaching out regarding your Tanzania & Zanzibar travel plans.`;
+    ? `Hello ${fullName}, thank you for contacting Bunda Missionary Tours in Arusha regarding your request (${referenceCode}). How can we help you finalize your Tanzania journey?`
+    : `Hello ${fullName}, greetings from Bunda Missionary Tours in Arusha, Tanzania! We are reaching out regarding your Tanzania & Zanzibar travel plans.`;
 
   const whatsappUrl = digits ? `https://wa.me/${digits}?text=${encodeURIComponent(greeting)}` : null;
   const emailSubject = referenceCode

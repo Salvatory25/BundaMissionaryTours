@@ -25,7 +25,7 @@ export function PublicFooter({ lang }: PublicFooterProps) {
   const { data: settings } = usePublicSiteSettings();
   const contactEmail = settings?.contact_email || 'Pending official client email';
   const whatsappNumber = (settings?.whatsapp_number || '').replace(/[^\d]/g, '');
-  const officeAddress = settings?.office_address || 'Zanzibar, Tanzania';
+  const officeAddress = settings?.office_address || 'Arusha, Tanzania';
   const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : null;
 
   const handleSubscribe = (e: FormEvent) => {
@@ -60,7 +60,7 @@ export function PublicFooter({ lang }: PublicFooterProps) {
             </p>
             <p className="text-sm leading-relaxed text-ivory-300/75 max-w-md">
               Tailor-made wildlife safaris, Kilimanjaro climbs, and Zanzibar holidays planned from
-              our home base in Zanzibar, Tanzania. Tell us what you want to experience and we will
+              our home base in Arusha, Tanzania. Tell us what you want to experience and we will
               craft the journey around you.
             </p>
           </div>
@@ -71,7 +71,7 @@ export function PublicFooter({ lang }: PublicFooterProps) {
             </h3>
             <p className="text-sm text-ivory-300/75">
               Join the Bunda Missionary Tours Travel Circle for safari inspiration, seasonal updates,
-              and travel tips from Zanzibar &amp; Tanzania.
+              and travel tips from Arusha &amp; Tanzania.
             </p>
             {subscribed ? (
               <p className="text-sm text-gold-300 border border-gold-400/30 bg-white/5 px-4 py-3">
@@ -335,7 +335,7 @@ export function PublicFooter({ lang }: PublicFooterProps) {
               {t('footer.privacy')}
             </Link>
           </div>
-          <p className="text-[11px] text-ivory-300/50">Zanzibar · Tanzania</p>
+          <p className="text-[11px] text-ivory-300/50">Arusha · Tanzania</p>
         </div>
       </div>
     </footer>

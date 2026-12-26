@@ -47,12 +47,12 @@ function buildGroundedLocalReply(
   }
   if (q.includes('price') || q.includes('cost') || q.includes('quote') || q.includes('book') || q.includes('pay')) {
     return {
-      text: 'Every journey is quoted transparently in USD, EUR, or TZS based on your exact dates, group size, and preferred lodges. Share your travel details and our Zanzibar team will prepare a custom itemized proposal before anything is confirmed.',
+      text: 'Every journey is quoted transparently in USD, EUR, or TZS based on your exact dates, group size, and preferred lodges. Share your travel details and our Arusha team will prepare a custom itemized proposal before anything is confirmed.',
       cta: { label: 'Start Custom Inquiry', to: buildLocalizedPath(lang, '/tailor-made') },
     };
   }
   return {
-    text: 'Karibu! From our base in Zanzibar, Bunda Missionary Tours crafts private wildlife safaris (Serengeti, Ngorongoro, Tarangire), Zanzibar island stays, Kilimanjaro climbs, and cultural journeys. Would you like to leave your email and dates so our team can send a personal itinerary?',
+    text: 'Karibu! From our base in Arusha, Tanzania, Bunda Missionary Tours crafts private wildlife safaris (Serengeti, Ngorongoro, Tarangire), Zanzibar island stays, Kilimanjaro climbs, and cultural journeys. Would you like to leave your email and dates so our team can send a personal itinerary?',
     cta: { label: 'Plan Your Journey', to: buildLocalizedPath(lang, '/tailor-made') },
   };
 }
@@ -71,7 +71,7 @@ export function TravelConciergeWidget({ lang }: { lang: SupportedLanguage }) {
     {
       id: 'welcome',
       role: 'assistant',
-      text: 'Karibu to Bunda Missionary Tours in Zanzibar! I can help you explore Tanzania safaris, Zanzibar holidays, Kilimanjaro treks, or connect you directly with our local travel planners.',
+      text: 'Karibu to Bunda Missionary Tours in Arusha, Tanzania! I can help you explore Tanzania safaris, Zanzibar holidays, Kilimanjaro treks, or connect you directly with our local travel planners.',
     },
   ]);
 
@@ -213,7 +213,7 @@ export function TravelConciergeWidget({ lang }: { lang: SupportedLanguage }) {
                     Bunda Travel Concierge
                     <Sparkles className="h-3 w-3 text-gold-300" />
                   </p>
-                  <p className="text-[10px] text-ivory-200/80">Zanzibar · Tanzania</p>
+                  <p className="text-[10px] text-ivory-200/80">Arusha · Tanzania</p>
                 </div>
               </div>
               <button
@@ -260,7 +260,7 @@ export function TravelConciergeWidget({ lang }: { lang: SupportedLanguage }) {
 
               {leadSavedRef && (
                 <div className="bg-olive-50 border border-olive-200 p-3 text-olive-900">
-                  Thank you! Your inquiry ({leadSavedRef}) has been sent to our Zanzibar team.
+                  Thank you! Your inquiry ({leadSavedRef}) has been sent to our Arusha team.
                 </div>
               )}
             </div>
@@ -288,7 +288,7 @@ export function TravelConciergeWidget({ lang }: { lang: SupportedLanguage }) {
                 />
                 <div className="flex gap-2">
                   <Button type="submit" variant="gold" size="sm" className="flex-1 bg-gold-400 text-white border-gold-400">
-                    Send to Zanzibar Team
+                    Send to Arusha Team
                   </Button>
                   <Button type="button" variant="ghost" size="sm" onClick={() => setLeadMode(false)}>
                     Cancel

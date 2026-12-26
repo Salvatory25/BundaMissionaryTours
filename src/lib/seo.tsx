@@ -52,13 +52,13 @@ export function buildTravelAgencySchema(siteUrl = SITE_URL): Record<string, unkn
     },
     image: DEFAULT_OG_IMAGE,
     description:
-      'Zanzibar-based Tanzania safari, Mount Kilimanjaro trekking, and tailor-made Zanzibar holiday operator.',
+      'Arusha-based Tanzania safari, Mount Kilimanjaro trekking, and tailor-made Zanzibar holiday operator.',
     telephone: '+255678012692',
     priceRange: '$$-$$$$',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Zanzibar',
-      addressRegion: 'Zanzibar',
+      addressLocality: 'Arusha',
+      addressRegion: 'Arusha',
       addressCountry: 'TZ',
     },
     areaServed: [

@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "Bunda Missionary Tours",
-    "location": "Zanzibar, Tanzanie",
+    "location": "Arusha, Tanzanie",
     "tagline": "Safaris en Tanzanie & Expériences à Zanzibar"
   },
   "nav": {
@@ -23,9 +23,9 @@
     "bookNow": "Réserver"
   },
   "hero": {
-    "eyebrow": "Zanzibar & Tanzanie",
+    "eyebrow": "Arusha & Tanzanie",
     "headline": "Découvrez la Tanzanie. Vivez l'Afrique.",
-    "subheadline": "Safaris animaliers, séjours insulaires à Zanzibar et expéditions au Kilimandjaro conçus avec soin depuis notre base à Zanzibar.",
+    "subheadline": "Safaris animaliers, séjours insulaires à Zanzibar et expéditions au Kilimandjaro conçus avec soin depuis notre base à Arusha, Tanzanie.",
     "exploreCta": "Explorer les Expériences",
     "planCta": "Planifier Votre Voyage"
   },
@@ -41,12 +41,12 @@
     "demoNotice": "Mode Aperçu : Des textes et images d'exemple sont affichés en attendant les visuels, coordonnées et tarifs officiels de Bunda Missionary Tours."
   },
   "footer": {
-    "description": "Basée à Zanzibar, en Tanzanie, Bunda Missionary Tours crée des safaris personnalisés, des séjours balnéaires, des treks et des rencontres culturelles authentiques.",
+    "description": "Basée à Arusha, en Tanzanie, Bunda Missionary Tours crée des safaris personnalisés, des séjours balnéaires, des treks et des rencontres culturelles authentiques.",
     "explore": "Explorer",
     "experiences": "Expériences",
     "contact": "Contact",
     "newsletterTitle": "Carnet de Voyage",
-    "newsletterSubtitle": "Conseils saisonniers depuis Zanzibar et la Tanzanie.",
+    "newsletterSubtitle": "Conseils saisonniers depuis Arusha et toute la Tanzanie.",
     "newsletterPlaceholder": "Votre adresse e-mail",
     "subscribe": "S'inscrire",
     "privacy": "Politique de Confidentialité",

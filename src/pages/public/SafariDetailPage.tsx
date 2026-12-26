@@ -263,7 +263,7 @@ export function SafariDetailPage() {
                   </p>
                 )}
                 <p className="text-xs text-charcoal-500 pt-1">
-                  Availability and final itemized pricing are confirmed by our Zanzibar team
+                  Availability and final itemized pricing are confirmed by our Arusha team
                   before any payment is collected.
                 </p>
               </div>
@@ -295,7 +295,7 @@ export function SafariDetailPage() {
               <div className="pt-4 border-t border-ivory-300 text-xs text-charcoal-500 space-y-1.5">
                 <p>✓ Private customizable departure dates</p>
                 <p>✓ Itemized USD / EUR / TZS quotation</p>
-                <p>✓ Direct support from Zanzibar, Tanzania</p>
+                <p>✓ Direct support from Arusha, Tanzania</p>
               </div>
             </div>
           </aside>

@@ -156,7 +156,7 @@ export function HomePage() {
     <>
       <SeoHead
         title="Bunda Missionary Tours | Tanzania Safaris, Kilimanjaro & Zanzibar Holidays"
-        description="Zanzibar-based Tanzania safari and travel specialists. Tailor-made Serengeti & Ngorongoro wildlife safaris, Mount Kilimanjaro climbs, and Zanzibar beach holidays."
+        description="Arusha-based Tanzania safari and travel specialists. Tailor-made Serengeti & Ngorongoro wildlife safaris, Mount Kilimanjaro climbs, and Zanzibar beach holidays."
         lang={lang}
         canonicalPath="/"
         image={heroSlides[0]?.url}
@@ -410,7 +410,7 @@ export function HomePage() {
               {page?.intro_heading || 'A JOURNEY WORTH LIVING'}
             </h2>
             <div className="inline-block">
-              <p className="script-subtitle">{page?.intro_script || 'A word from Zanzibar'}</p>
+              <p className="script-subtitle">{page?.intro_script || 'A word from Arusha'}</p>
               <WavyUnderline className="max-w-[200px]" />
             </div>
           </div>
@@ -422,7 +422,7 @@ export function HomePage() {
               </span>
               {(
                 page?.intro_paragraph_1 ||
-                'Bunda Missionary Tours welcomes international travelers from our home base in Zanzibar, Tanzania. Rather than handing you a rigid off-the-shelf itinerary, we start with your dates, your travel companions, and the landscapes you most want to experience — and craft the journey around them.'
+                'Bunda Missionary Tours welcomes international travelers from our home base in Arusha, Tanzania. Rather than handing you a rigid off-the-shelf itinerary, we start with your dates, your travel companions, and the landscapes you most want to experience — and craft the journey around them.'
               ).slice(1)}
             </p>
             <p>

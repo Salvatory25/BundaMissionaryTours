@@ -49,7 +49,7 @@ export function BrandLogo({
               isLight ? 'text-gold-300' : 'text-terracotta-600'
             )}
           >
-            Tours · Zanzibar
+            Tours · Arusha
           </span>
         </div>
       )}

@@ -228,7 +228,7 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
         { label: 'Packing Essentials', to: buildLocalizedPath(lang, '/travel-info') },
         { label: 'Health & Vaccinations', to: buildLocalizedPath(lang, '/travel-info') },
         { label: 'Currencies & Quotations', to: buildLocalizedPath(lang, '/faq') },
-        { label: 'Contact Zanzibar Office', to: buildLocalizedPath(lang, '/contact') },
+        { label: 'Contact Arusha Office', to: buildLocalizedPath(lang, '/contact') },
       ],
     },
     discover: {
@@ -288,7 +288,7 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
           <div className="flex items-center gap-2.5 sm:gap-5 min-w-0">
             <span className="inline-flex items-center gap-1 sm:gap-1.5 font-medium shrink-0">
               <Clock className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-gold-300" />
-              <span>Zanzibar</span>
+              <span>Arusha</span>
               <strong className="font-semibold tracking-wider">{zanzibarTime || 'EAT'}</strong>
             </span>
             {whatsappNumber && (
@@ -556,7 +556,7 @@ export function PublicHeader({ lang }: PublicHeaderProps) {
                         />
                       </div>
                       <p className="text-xs leading-relaxed text-ivory-100/90">
-                        Tell us who is travelling and when. Our Zanzibar team will craft the first
+                        Tell us who is travelling and when. Our Arusha team will craft the first
                         draft of your journey with you.
                       </p>
                     </div>

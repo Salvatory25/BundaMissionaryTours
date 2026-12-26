@@ -17,7 +17,7 @@ export function PlaceholderRoutePage({ title, canonicalPath }: PlaceholderRouteP
     <>
       <SeoHead
         title={title}
-        description={`${title} — Bunda Missionary Tours, Zanzibar, Tanzania.`}
+        description={`${title} — Bunda Missionary Tours, Arusha, Tanzania.`}
         lang={lang}
         canonicalPath={canonicalPath}
       />

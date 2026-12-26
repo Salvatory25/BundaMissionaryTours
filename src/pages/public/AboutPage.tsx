@@ -28,7 +28,7 @@ export function AboutPage() {
         title={page?.hero_title || 'Bunda Missionary Tours'}
         subtitle={
           page?.hero_subtitle ||
-          'Grounded in Zanzibar, Tanzania — creating thoughtful safari, island, mountain, and cultural journeys for international travelers.'
+          'Grounded in Arusha, Tanzania — creating thoughtful safari, island, mountain, and cultural journeys for international travelers.'
         }
         image={
           page?.hero_image ||
@@ -52,7 +52,7 @@ export function AboutPage() {
             ) : (
               <>
                 <p className="text-base leading-relaxed text-charcoal-600">
-                  Bunda Missionary Tours is a tourism and safari company based in Zanzibar, Tanzania.
+                  Bunda Missionary Tours is a tourism and safari company based in Arusha, Tanzania.
                   We specialize in helping couples, families, solo explorers, and private groups
                   experience the natural beauty and cultural richness of Tanzania with clarity and
                   personal care.

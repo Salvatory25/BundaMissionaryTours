@@ -99,7 +99,7 @@ export function BookingPage() {
     <>
       <SeoHead
         title="Book a Tour"
-        description="Submit a tour booking request with Bunda Missionary Tours in Zanzibar, Tanzania."
+        description="Submit a tour booking request with Bunda Missionary Tours in Arusha, Tanzania."
         lang={lang}
         canonicalPath="/booking"
       />
@@ -279,7 +279,7 @@ export function BookingPage() {
                   <div className="flex items-start gap-2">
                     <ShieldCheck className="h-4 w-4 text-forest-700 mt-0.5 shrink-0" />
                     <span>
-                      Availability is verified manually by our Zanzibar team before confirmation.
+                      Availability is verified manually by our Arusha team before confirmation.
                     </span>
                   </div>
                   <div className="flex items-start gap-2 bg-ivory-200/80 p-3">

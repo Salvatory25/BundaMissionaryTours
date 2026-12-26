@@ -178,7 +178,7 @@ export function ProposalPublicPage() {
             )}
 
             <div className="border-t border-ivory-300 pt-6 text-xs text-charcoal-500 flex flex-wrap justify-between gap-2">
-              <span>Bunda Missionary Tours · Zanzibar, Tanzania</span>
+              <span>Bunda Missionary Tours · Arusha, Tanzania</span>
               <span>Proposal Reference {proposal.reference_code}</span>
             </div>
           </div>

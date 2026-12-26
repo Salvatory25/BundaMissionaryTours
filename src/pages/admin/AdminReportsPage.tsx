@@ -83,7 +83,7 @@ export function AdminReportsPage() {
           <p className="eyebrow">Automated Daily Summary</p>
           <h1 className="editorial-heading-md text-forest-950">Daily Website Reports</h1>
           <p className="text-sm text-charcoal-500 mt-1">
-            Generated automatically every morning at 07:00 AM Zanzibar time — summarizes visitors,
+            Generated automatically every morning at 07:00 AM Tanzania (EAT) time — summarizes visitors,
             inquiries, bookings, and keeps your database active every day.
           </p>
         </div>

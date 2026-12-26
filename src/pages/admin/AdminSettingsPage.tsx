@@ -30,7 +30,7 @@ export function AdminSettingsPage({ mode = 'general' }: { mode?: 'general' | 'se
   const [form, setForm] = useState({
     contact_email: '',
     whatsapp_number: '',
-    office_address: 'Zanzibar, Tanzania',
+    office_address: 'Arusha, Tanzania',
     legal_entity_name: 'Bunda Missionary Tours',
     hero_headline: 'DISCOVER TANZANIA',
     hero_script_line: 'Experience Africa',
@@ -197,7 +197,7 @@ export function AdminSettingsPage({ mode = 'general' }: { mode?: 'general' | 'se
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label>Zanzibar Office Address</Label>
+                  <Label>Arusha Office Address</Label>
                   <Input
                     value={form.office_address}
                     onChange={(e) => setForm({ ...form, office_address: e.target.value })}
