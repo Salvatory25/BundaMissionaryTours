@@ -182,7 +182,7 @@ export function usePublicTours(lang: SupportedLanguage) {
           categoryLabel: cat?.name || 'Safari Experience',
           destination: destSummary,
           destinations: [],
-          startingLocation: row.starting_location || 'Zanzibar',
+          startingLocation: row.starting_location || 'Arusha',
           tourType: row.tour_type || 'Private Customizable Journey',
           days: row.duration_days,
           nights: row.duration_nights,

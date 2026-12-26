@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, Pencil, Sparkles, Trash2, Upload, X } from 'lucide-react';
+import { Check, Pencil, RefreshCw, Sparkles, Trash2, Upload, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -23,6 +23,7 @@ export function AdminMediaPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editCaption, setEditCaption] = useState('');
   const [editCategory, setEditCategory] = useState('safari');
+  const [replacingId, setReplacingId] = useState<string | null>(null);
 
   const { data: media = [] } = useQuery({
     queryKey: ['admin-media'],
@@ -100,6 +101,72 @@ export function AdminMediaPage() {
       setNotice('Photo details updated.');
       qc.invalidateQueries({ queryKey: ['admin-media'] });
       qc.invalidateQueries({ queryKey: ['public-media'] });
+    },
+  });
+
+  const replaceMediaFile = useMutation({
+    mutationFn: async ({
+      id,
+      oldStoragePath,
+      itemCategory,
+      file,
+    }: {
+      id: string;
+      oldStoragePath: string;
+      itemCategory: string;
+      file: File;
+    }) => {
+      setUploadError(null);
+      setNotice(null);
+      if (!supabase) throw new Error('Connection unavailable.');
+      if (!ALLOWED_TYPES.includes(file.type)) {
+        throw new Error(`Unsupported file type: ${file.type}`);
+      }
+      if (file.size > MAX_BYTES) {
+        throw new Error(`${file.name} exceeds the 15 MB limit.`);
+      }
+      setReplacingId(id);
+      const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      const newStoragePath = `${itemCategory || 'safari'}/${safeName}`;
+
+      const { error: upErr } = await supabase.storage
+        .from('public-media')
+        .upload(newStoragePath, file, { contentType: file.type, upsert: false });
+      if (upErr) throw upErr;
+
+      const { data: urlData } = supabase.storage
+        .from('public-media')
+        .getPublicUrl(newStoragePath);
+
+      const { error: dbErr } = await supabase
+        .from('media')
+        .update({
+          storage_path: newStoragePath,
+          public_url: urlData.publicUrl,
+          file_name: file.name,
+          mime_type: file.type,
+          file_size_bytes: file.size,
+          is_original_client_asset: true,
+        })
+        .eq('id', id);
+      if (dbErr) throw dbErr;
+
+      if (oldStoragePath && !oldStoragePath.startsWith('external/')) {
+        await supabase.storage.from('public-media').remove([oldStoragePath]);
+      }
+    },
+    onSuccess: () => {
+      setReplacingId(null);
+      setNotice('Photo replaced everywhere it is used across your website!');
+      qc.invalidateQueries({ queryKey: ['admin-media'] });
+      qc.invalidateQueries({ queryKey: ['admin-media-picker'] });
+      qc.invalidateQueries({ queryKey: ['public-media'] });
+      qc.invalidateQueries({ queryKey: ['public-tours'] });
+      qc.invalidateQueries({ queryKey: ['public-destinations'] });
+    },
+    onError: (err) => {
+      setReplacingId(null);
+      setUploadError(err instanceof Error ? err.message : 'Replace failed');
     },
   });
 
@@ -328,15 +395,43 @@ export function AdminMediaPage() {
                         {item.alt_text || item.file_name}
                       </p>
                       {item.public_url && item.category !== 'brand' && (
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="mt-auto w-full text-[11px]"
-                          onClick={() => setAsHero.mutate(item.public_url)}
-                        >
-                          <Sparkles className="h-3.5 w-3.5 text-gold-500" />
-                          Use as Homepage Banner
-                        </Button>
+                        <div className="mt-auto grid grid-cols-2 gap-2 pt-1">
+                          <label className="inline-flex items-center justify-center gap-1.5 border border-ivory-300 bg-white hover:bg-ivory-100 px-2.5 py-2 text-[11px] font-semibold text-charcoal-800 cursor-pointer transition-colors">
+                            <RefreshCw
+                              className={`h-3.5 w-3.5 text-olive-700 ${
+                                replacingId === item.id ? 'animate-spin' : ''
+                              }`}
+                            />
+                            {replacingId === item.id ? 'Updating...' : 'Replace Image'}
+                            <input
+                              type="file"
+                              accept="image/jpeg,image/png,image/webp,image/avif"
+                              className="hidden"
+                              disabled={replacingId === item.id}
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                  replaceMediaFile.mutate({
+                                    id: item.id,
+                                    oldStoragePath: item.storage_path || '',
+                                    itemCategory: item.category || 'safari',
+                                    file,
+                                  });
+                                }
+                                e.target.value = '';
+                              }}
+                            />
+                          </label>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="text-[11px] h-auto py-2"
+                            onClick={() => setAsHero.mutate(item.public_url)}
+                          >
+                            <Sparkles className="h-3.5 w-3.5 text-gold-500" />
+                            Set Banner
+                          </Button>
+                        </div>
                       )}
                     </>
                   )}

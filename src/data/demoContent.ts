@@ -619,7 +619,7 @@ export const DEMO_TOURS: DemoTour[] = [
     shortDescription:
       'Immerse yourself in Stone Town’s Swahili heritage, aromatic spice farms, Jozani Forest, and serene Indian Ocean beaches.',
     fullDescription:
-      'Crafted from our Zanzibar home base, this six-day island journey balances authentic cultural encounters with sun-drenched coastal relaxation.',
+      'Crafted by our team in Arusha with trusted Zanzibar local partners, this six-day island journey balances authentic cultural encounters with sun-drenched coastal relaxation.',
     coverImage:
       'https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80',
     galleryImages: [
@@ -1165,7 +1165,7 @@ export const DEMO_DESTINATIONS: DemoDestination[] = [
     name: 'Zanzibar',
     region: 'Indian Ocean Archipelago',
     summary:
-      'Historic Stone Town alleys, fragrant spice farms, and luminous Indian Ocean beaches — the home base of Bunda Missionary Tours.',
+      'Historic Stone Town alleys, fragrant spice farms, and luminous Indian Ocean beaches — the ideal coastal pairing with a mainland safari.',
     description:
       'Zanzibar blends centuries of Swahili, Omani, Indian, and East African heritage with coral-fringed beaches and tranquil turquoise lagoons. Whether as a standalone island escape or the restful finale after a mainland safari, Zanzibar offers deep cultural texture and coastal serenity.',
     mainImage:
