@@ -15,7 +15,6 @@ import {
 import { PageHero } from '@/components/layout/PageHero';
 import { EditorialSection } from '@/components/marketing/EditorialSection';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import {
   Accordion,
   AccordionContent,
@@ -157,10 +156,7 @@ export function SafariDetailPage() {
 
             {/* Overview */}
             <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <h2 className="editorial-heading-md text-forest-950">Journey Overview</h2>
-                {tour.isDemo && <Badge variant="demo">Sample Itinerary</Badge>}
-              </div>
+              <h2 className="editorial-heading-md text-forest-950">Journey Overview</h2>
               <p className="text-base leading-relaxed text-charcoal-600">
                 {tour.fullDescription}
               </p>

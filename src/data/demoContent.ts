@@ -1258,7 +1258,7 @@ export const DEMO_ARTICLES: DemoArticle[] = [
     body: [
       'Pairing the wild open plains of Northern Tanzania with the calm coast of Zanzibar is one of East Africa’s most rewarding travel rhythms. Starting with safari allows you to enjoy early morning game drives while energy is high, before unwinding by the Indian Ocean.',
       'Direct regional flights connect Serengeti airstrips and Arusha with Zanzibar (ZNZ), turning what would otherwise be a long overland return into a seamless mid-morning hop.',
-      'This editorial guide can be edited, translated into French and German, or replaced directly through the Bunda Missionary Tours admin dashboard.',
+      'Combining northern Tanzania’s iconic wildlife parks with Zanzibar’s Indian Ocean beaches is one of East Africa’s most rewarding journeys. Direct regional bush flights link Serengeti airstrips and Arusha smoothly to Zanzibar, allowing you to move effortlessly from morning game drives to turquoise coastal waters.',
     ],
     coverImage:
       'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80',

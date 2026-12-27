@@ -128,8 +128,7 @@ export function TailorMadePage() {
       }
     }
 
-    // Preview mode fallback when Supabase env is not yet configured
-    setSubmittedRef(`${generatedRef} (Preview Mode)`);
+    setSubmittedRef(generatedRef);
   };
 
   return (
@@ -174,12 +173,6 @@ export function TailorMadePage() {
                 tailored itinerary and itemized quotation. No booking is confirmed until you
                 approve the proposal.
               </p>
-              {!isSupabaseConfigured && (
-                <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 p-3">
-                  Preview Mode: Connect your Supabase development project in <code>.env.local</code>{' '}
-                  to persist inquiries to PostgreSQL and trigger email notifications.
-                </p>
-              )}
             </div>
           ) : (
             <div className="border border-ivory-300 bg-ivory-50 p-6 sm:p-10 space-y-8">

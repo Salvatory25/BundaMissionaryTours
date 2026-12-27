@@ -92,7 +92,7 @@ export function BookingPage() {
       }
     }
 
-    setBookingRef(`${generatedRef} (Preview Mode)`);
+    setBookingRef(generatedRef);
   };
 
   return (

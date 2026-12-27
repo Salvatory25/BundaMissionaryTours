@@ -1,7 +1,6 @@
 import { useOutletContext } from 'react-router-dom';
 import { PageHero } from '@/components/layout/PageHero';
 import { EditorialSection } from '@/components/marketing/EditorialSection';
-import { Badge } from '@/components/ui/badge';
 import { SeoHead } from '@/lib/seo';
 import type { SupportedLanguage } from '@/lib/i18n';
 import { usePageContent } from '@/hooks/usePublicContent';
@@ -32,7 +31,6 @@ export function PrivacyPolicyPage() {
 
       <EditorialSection tone="ivory">
         <div className="mx-auto max-w-3xl space-y-6 text-sm leading-relaxed text-charcoal-700">
-          <Badge variant="demo">Editable in Admin → All Website Pages</Badge>
           <p className="whitespace-pre-line">
             {page?.body_text ||
               'Bunda Missionary Tours (Arusha, Tanzania) respects your privacy and handles personal traveler data solely for responding to inquiries, preparing travel quotations, coordinating national park permits and hotel reservations, and providing customer support.'}

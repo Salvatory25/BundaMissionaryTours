@@ -138,7 +138,7 @@ export function DestinationDetailPage() {
         <EditorialSection
           tone="cream"
           eyebrow="Related Itineraries"
-          title={`Sample Journeys Featuring ${destination.name}`}
+          title={`Journeys Featuring ${destination.name}`}
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {relatedTours.map((tour) => (

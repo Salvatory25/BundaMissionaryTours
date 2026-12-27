@@ -153,7 +153,7 @@ export function TravelConciergeWidget({ lang }: { lang: SupportedLanguage }) {
       });
       setLeadSavedRef(data?.reference_code || 'Received');
     } else {
-      setLeadSavedRef('Preview Mode');
+      setLeadSavedRef('Received');
     }
     setLeadMode(false);
   };

@@ -44,7 +44,7 @@ export function ProposalPublicPage() {
   useEffect(() => {
     async function load() {
       if (!isSupabaseConfigured || !supabase || !token) {
-        setError('Proposal link requires a connected Supabase backend and valid token.');
+        setError('This proposal link is unavailable or has expired. Please contact Bunda Missionary Tours for assistance.');
         setLoading(false);
         return;
       }

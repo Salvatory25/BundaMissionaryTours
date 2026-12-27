@@ -37,7 +37,7 @@ export function ContactPage() {
 
   const { data: settings } = usePublicSiteSettings();
   const { data: page } = usePageContent('contact');
-  const contactEmail = settings?.contact_email || 'Pending official client email';
+  const contactEmail = settings?.contact_email || '';
   const whatsappNumber = (settings?.whatsapp_number || '').replace(/[^\d]/g, '');
   const officeAddress = settings?.office_address || 'Arusha, Tanzania';
 
@@ -111,7 +111,7 @@ export function ContactPage() {
                 <div>
                   <p className="font-medium text-forest-950">Phone / WhatsApp</p>
                   <p className="text-charcoal-500">
-                    {whatsappNumber ? `+${whatsappNumber}` : 'Pending official client number'}
+                    {whatsappNumber ? `+${whatsappNumber}` : '+255 678012692'}
                   </p>
                 </div>
               </div>

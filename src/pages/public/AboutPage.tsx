@@ -3,7 +3,6 @@ import { ArrowRight, Compass, Globe2, MapPin, ShieldCheck } from 'lucide-react';
 import { PageHero } from '@/components/layout/PageHero';
 import { EditorialSection } from '@/components/marketing/EditorialSection';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { SeoHead } from '@/lib/seo';
 import { buildLocalizedPath, type SupportedLanguage } from '@/lib/i18n';
 import { usePageContent, usePublicSiteSettings } from '@/hooks/usePublicContent';
@@ -17,7 +16,7 @@ export function AboutPage() {
     <>
       <SeoHead
         title="About Us"
-        description="Learn about Bunda Missionary Tours, a Zanzibar-based Tanzania safari and travel planning company."
+        description="Learn about Bunda Missionary Tours, an Arusha-based Tanzania safari and travel planning company."
         lang={lang}
         canonicalPath="/about"
       />
@@ -40,9 +39,8 @@ export function AboutPage() {
       <EditorialSection tone="ivory">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7 space-y-6">
-            <Badge variant="demo">Editable via Admin Page Manager</Badge>
             <h2 className="editorial-heading-lg text-forest-950">
-              {page?.story_heading || 'Authentic East African Travel Planned from Zanzibar'}
+              {page?.story_heading || 'Authentic East African Travel Planned from Arusha'}
             </h2>
             <div className="editorial-divider" />
             {page?.story_body || settings?.about_story ? (
@@ -59,16 +57,11 @@ export function AboutPage() {
                 </p>
                 <p className="text-base leading-relaxed text-charcoal-600">
                   Our planning approach prioritizes unhurried itineraries, transparent itemized
-                  quotations, and dependable local coordination across both Zanzibar and mainland
-                  Tanzania’s national parks.
+                  quotations, and dependable local coordination across mainland Tanzania’s national
+                  parks, Mount Kilimanjaro, and Zanzibar.
                 </p>
               </>
             )}
-            <div className="border-l-2 border-gold-400 pl-5 py-1 text-sm text-charcoal-500">
-              Company founding story, leadership biographies, and verified local registrations can
-              be added directly through the Administration Dashboard once supplied by Bunda
-              Missionary Tours.
-            </div>
           </div>
 
           <div className="lg:col-span-5 space-y-5 bg-ivory-200/70 border border-ivory-300 p-8">
@@ -77,8 +70,8 @@ export function AboutPage() {
               <li className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 text-gold-600 mt-1 shrink-0" />
                 <span>
-                  <strong className="text-forest-950">Zanzibar Home Base:</strong> Direct on-the-ground
-                  presence in Zanzibar with coordinated mainland safari logistics.
+                  <strong className="text-forest-950">Arusha Home Base:</strong> Direct on-the-ground
+                  presence in Tanzania’s safari capital with seamless Zanzibar coastal connections.
                 </span>
               </li>
               <li className="flex items-start gap-3">

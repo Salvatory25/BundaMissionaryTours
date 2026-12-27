@@ -23,7 +23,7 @@ export function PublicFooter({ lang }: PublicFooterProps) {
   const [subscribed, setSubscribed] = useState(false);
 
   const { data: settings } = usePublicSiteSettings();
-  const contactEmail = settings?.contact_email || 'Pending official client email';
+  const contactEmail = settings?.contact_email || '';
   const whatsappNumber = (settings?.whatsapp_number || '').replace(/[^\d]/g, '');
   const officeAddress = settings?.office_address || 'Arusha, Tanzania';
   const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : null;
@@ -289,8 +289,8 @@ export function PublicFooter({ lang }: PublicFooterProps) {
               <div className="h-0.5 w-10 bg-gold-400 mt-2.5" />
             </div>
             <ul className="space-y-2.5 text-ivory-300/75">
-              <li>{whatsappNumber ? `+${whatsappNumber}` : 'Phone / WhatsApp Pending'}</li>
-              <li className="break-all">{contactEmail}</li>
+              {whatsappNumber && <li>+{whatsappNumber}</li>}
+              {contactEmail && <li className="break-all">{contactEmail}</li>}
               <li>
                 {whatsappUrl ? (
                   <a

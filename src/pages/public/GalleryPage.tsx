@@ -3,7 +3,6 @@ import { useOutletContext } from 'react-router-dom';
 import { PageHero } from '@/components/layout/PageHero';
 import { EditorialSection } from '@/components/marketing/EditorialSection';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Badge } from '@/components/ui/badge';
 import { SeoHead } from '@/lib/seo';
 import type { SupportedLanguage } from '@/lib/i18n';
 import { usePageContent, usePublicMedia } from '@/hooks/usePublicContent';
@@ -14,35 +13,35 @@ const GALLERY_ITEMS = [
     id: 'g1',
     category: 'Wildlife',
     title: 'Serengeti Savannah Dawn',
-    note: 'Supplementary licensed photography — replace with original Bunda photos via Media Library.',
+    note: 'Golden morning light across the sweeping savannah plains of northern Tanzania.',
     src: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1400&q=80',
   },
   {
     id: 'g2',
     category: 'Zanzibar',
     title: 'Zanzibar Turquoise Coast',
-    note: 'Supplementary licensed photography — replace with original Bunda photos via Media Library.',
+    note: 'Calm turquoise waters and palm-lined white sand along the Zanzibar coastline.',
     src: 'https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1400&q=80',
   },
   {
     id: 'g3',
     category: 'Wildlife',
     title: 'Ngorongoro Highlands & Plains',
-    note: 'Supplementary licensed photography — replace with original Bunda photos via Media Library.',
+    note: 'Rich wildlife landscapes across Tanzania’s iconic northern conservation areas.',
     src: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1400&q=80',
   },
   {
     id: 'g4',
     category: 'Kilimanjaro',
     title: 'Mount Kilimanjaro Summit Ridge',
-    note: 'Supplementary licensed photography — replace with original Bunda photos via Media Library.',
+    note: 'Africa’s highest peak rising above the northern Tanzanian highlands.',
     src: 'https://images.unsplash.com/photo-1609198092458-38a293c7ac4b?auto=format&fit=crop&w=1400&q=80',
   },
   {
     id: 'g5',
     category: 'Wildlife',
     title: 'Acacia Horizons at Sunset',
-    note: 'Supplementary licensed photography — replace with original Bunda photos via Media Library.',
+    note: 'Warm dusk skies over the East African wilderness.',
     src: 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1400&q=80',
   },
 ];
@@ -101,7 +100,6 @@ export function GalleryPage() {
               </button>
             ))}
           </div>
-          {!mediaData?.isLive && <Badge variant="demo">Supplementary Travel Imagery</Badge>}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

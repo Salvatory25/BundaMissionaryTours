@@ -76,7 +76,7 @@ export function ZanzibarPage() {
 
       <EditorialSection
         tone="cream"
-        eyebrow="Sample Island & Combination Packages"
+        eyebrow="Island & Combination Packages"
         title="Zanzibar & Bush-to-Beach Journeys"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
